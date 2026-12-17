@@ -8,8 +8,7 @@ A clean, interactive web application for creating structured **5W3H creative bri
 - **3-Column Dashboard Layout:** Sticky left navigation with scroll spy and completion checkmarks, centered form card, and a right-hand action panel.
 - **Live A4 Preview:** Real-time mini document preview that updates as you type.
 - **Bilingual Support:** Instant switching between Portuguese (`PT-BR`) and English (`EN`).
-- **PNG & PDF Export:**
-  - **PNG:** Generates a high-resolution A4-proportioned image with automatic word wrap and dynamic height directly in the browser (HTML5 `<canvas>`).
+- **PDF Export:**
   - **PDF:** Print-ready layout via `@media print` — hides UI chrome and outputs only the briefing content.
 - **Optional Flask Backend:** Includes an `app.py` server with a `/api/generate-png` endpoint using Pillow for server-side image generation.
 - **Zero-Build Setup:** Works directly in the browser with no bundler or framework required.
