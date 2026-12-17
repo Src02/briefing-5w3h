@@ -534,3 +534,14 @@ function downloadPNG() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+
+// Barra de progresso de leitura/preenchimento na topbar
+window.addEventListener('scroll', () => {
+    const bar = document.getElementById('scroll-progress');
+    if (!bar) return;
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    bar.style.width = `${pct}%`;
+}, { passive: true });
