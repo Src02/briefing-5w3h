@@ -4,11 +4,11 @@ const CONFIG = {
     canvas_width: 1240,
     canvas_height: 1754,
     padding: 60,
-    primary_color: '#2563eb',
-    secondary_color: '#64748b',
-    border_color: '#e2e8f0',
-    text_color: '#1e293b',
-    background_color: '#f8fafc',
+    primary_color: '#0f172a',
+    secondary_color: '#52525b',
+    border_color: '#d4d4d8',
+    text_color: '#09090b',
+    background_color: '#fafafa',
     font_family: 'Inter, Arial, sans-serif',
     n_a_text: 'N/A'
 };
@@ -79,6 +79,7 @@ const translations = {
         preview_title: "Pré-visualização do Documento A4",
         modal_title: "Preview do PNG (A4)",
         clear: "Limpar Formulário",
+        random_briefing: "Briefing Aleatório",
         generate: "Gerar PNG",
         download_pdf: "Baixar PDF",
         download: "Baixar PNG",
@@ -186,6 +187,7 @@ const translations = {
         preview_title: "A4 Document Live Preview",
         modal_title: "PNG Preview (A4)",
         clear: "Clear Form",
+        random_briefing: "Random Briefing",
         generate: "Generate PNG",
         download_pdf: "Download PDF",
         download: "Download PNG",
@@ -334,10 +336,10 @@ function setupEventListeners() {
     form.addEventListener('input', updateLivePreviewAndStatus);
     form.addEventListener('change', updateLivePreviewAndStatus);
 
-    clearBtn.addEventListener('click', clearForm);
-    generateBtn.addEventListener('click', generatePNG);
-    pdfBtn.addEventListener('click', () => window.print());
-    downloadBtn.addEventListener('click', downloadPNG);
+    if (clearBtn) clearBtn.addEventListener('click', clearForm);
+    if (generateBtn) generateBtn.addEventListener('click', generatePNG);
+    if (pdfBtn) pdfBtn.addEventListener('click', exportUniversalPDF);
+    if (downloadBtn) downloadBtn.addEventListener('click', downloadPNG);
 
     navItems.forEach(item => {
         item.addEventListener('click', () => {
@@ -346,9 +348,9 @@ function setupEventListeners() {
         });
     });
 
-    modalClose.addEventListener('click', () => modal.classList.remove('active'));
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('active');
+    if (modalClose && modal) modalClose.addEventListener('click', () => modal.classList.remove('active'));
+    if (modal) modal.addEventListener('click', (e) => {
+        if (e.target === modal) if (modal) modal.classList.remove('active');
     });
 }
 
@@ -371,7 +373,7 @@ function setupScrollSpy() {
 function clearForm() {
     form.reset();
     updateLanguage();
-    modal.classList.remove('active');
+    if (modal) modal.classList.remove('active');
     generatedCanvas = null;
     previewContainer.innerHTML = '';
 }
@@ -398,31 +400,37 @@ function wrapText(ctx, text, maxWidth) {
 
 function buildCanvasFromForm(formData) {
     const t = translations[currentLang];
-    const width = CONFIG.canvas_width;
-    const pad = CONFIG.padding;
+    const width = CONFIG.canvas_width; // 1240px (A4 @ 150 DPI)
+    const pad = 44; // Margem lateral equilibrada (~7.5mm em escala A4)
     const contentWidth = width - pad * 2;
-    const innerWidth = contentWidth - 40;
+    const innerWidth = contentWidth - 32;
+
+    const BODY_FONT = 14;
+    const LINE_HEIGHT = 19;
+    const FIELD_GAP = 4;
+    const HEADER_BAND = 32;
+    const SEC_GAP = 10;
 
     const tempCanvas = document.createElement('canvas');
     const tempCtx = tempCanvas.getContext('2d');
-    tempCtx.font = `400 18px ${CONFIG.font_family}`;
+    tempCtx.font = `400 ${BODY_FONT}px ${CONFIG.font_family}`;
 
-    let estimatedHeight = pad + 100;
+    let estimatedHeight = pad + 68;
     const preparedSections = SECTION_SCHEMA.map(sec => {
-        let secHeight = 58;
+        let secHeight = HEADER_BAND + 12;
         const items = sec.fields.map(fieldKey => {
             const label = t[fieldKey];
             const rawValue = (formData.get(fieldKey) || '').toString().trim() || CONFIG.n_a_text;
             const lines = wrapText(tempCtx, `${label}: ${rawValue}`, innerWidth);
-            secHeight += lines.length * 26 + 10;
+            secHeight += lines.length * LINE_HEIGHT + FIELD_GAP;
             return { label, lines };
         });
-        secHeight += 14;
-        estimatedHeight += secHeight + 20;
+        secHeight += 6;
+        estimatedHeight += secHeight + SEC_GAP;
         return { ...sec, title: t[sec.key], items, height: secHeight };
     });
 
-    const totalHeight = Math.max(CONFIG.canvas_height, estimatedHeight + pad + 40);
+    const totalHeight = Math.max(CONFIG.canvas_height, estimatedHeight + pad + 28);
 
     const canvas = document.createElement('canvas');
     canvas.width = width;
@@ -432,78 +440,82 @@ function buildCanvasFromForm(formData) {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, width, totalHeight);
 
+    // Cabeçalho executivo compacto
     let currentY = pad;
     ctx.fillStyle = CONFIG.primary_color;
-    ctx.font = `700 38px ${CONFIG.font_family}`;
+    ctx.font = `700 28px ${CONFIG.font_family}`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText('Briefing 5W3H', pad, currentY);
 
     ctx.fillStyle = CONFIG.secondary_color;
-    ctx.font = `400 20px ${CONFIG.font_family}`;
-    ctx.fillText(t.subtitle, pad, currentY + 46);
+    ctx.font = `400 14px ${CONFIG.font_family}`;
+    ctx.fillText(t.subtitle, pad, currentY + 33);
 
-    currentY += 80;
+    currentY += 56;
     ctx.strokeStyle = CONFIG.primary_color;
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(pad, currentY);
     ctx.lineTo(width - pad, currentY);
     ctx.stroke();
 
-    currentY += 28;
+    currentY += 14;
 
+    // Seções com escala proporcional de documento profissional
     for (const sec of preparedSections) {
         ctx.fillStyle = CONFIG.background_color;
         ctx.fillRect(pad, currentY, contentWidth, sec.height);
         ctx.strokeStyle = CONFIG.border_color;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1;
         ctx.strokeRect(pad, currentY, contentWidth, sec.height);
 
         ctx.fillStyle = CONFIG.primary_color;
-        ctx.fillRect(pad + 20, currentY + 14, 42, 30);
+        ctx.fillRect(pad + 14, currentY + 8, 28, 19);
         ctx.fillStyle = '#ffffff';
-        ctx.font = `700 16px ${CONFIG.font_family}`;
+        ctx.font = `700 11px ${CONFIG.font_family}`;
         ctx.textAlign = 'center';
-        ctx.fillText(sec.num, pad + 41, currentY + 21);
+        ctx.fillText(sec.num, pad + 28, currentY + 12);
 
         ctx.fillStyle = CONFIG.primary_color;
-        ctx.font = `700 20px ${CONFIG.font_family}`;
+        ctx.font = `700 13px ${CONFIG.font_family}`;
         ctx.textAlign = 'left';
-        ctx.fillText(sec.title.toUpperCase(), pad + 74, currentY + 19);
+        ctx.fillText(sec.title.toUpperCase(), pad + 50, currentY + 11);
 
-        ctx.strokeStyle = CONFIG.primary_color;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = CONFIG.border_color;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(pad + 20, currentY + 50);
-        ctx.lineTo(width - pad - 20, currentY + 50);
+        ctx.moveTo(pad + 14, currentY + 32);
+        ctx.lineTo(width - pad - 14, currentY + 32);
         ctx.stroke();
 
-        let fieldY = currentY + 62;
+        let fieldY = currentY + 40;
         ctx.fillStyle = CONFIG.text_color;
-        ctx.font = `400 18px ${CONFIG.font_family}`;
+        ctx.font = `400 ${BODY_FONT}px ${CONFIG.font_family}`;
         for (const item of sec.items) {
             for (const line of item.lines) {
-                ctx.fillText(line, pad + 20, fieldY);
-                fieldY += 26;
+                ctx.fillText(line, pad + 14, fieldY);
+                fieldY += LINE_HEIGHT;
             }
-            fieldY += 10;
+            fieldY += FIELD_GAP;
         }
 
-        currentY += sec.height + 20;
+        currentY += sec.height + SEC_GAP;
     }
 
+    // Rodapé compacto na base do documento
+    const footerY = Math.max(currentY + 6, totalHeight - pad - 16);
     ctx.strokeStyle = CONFIG.border_color;
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(pad, currentY + 2);
-    ctx.lineTo(width - pad, currentY + 2);
+    ctx.moveTo(pad, footerY - 8);
+    ctx.lineTo(width - pad, footerY - 8);
     ctx.stroke();
 
     ctx.fillStyle = CONFIG.secondary_color;
-    ctx.font = `500 15px ${CONFIG.font_family}`;
+    ctx.font = `500 11px ${CONFIG.font_family}`;
     ctx.textAlign = 'center';
-    ctx.fillText(`${t.generated_with} Briefing 5W3H • Luccas Magalhães Bezerra • luccasmagal@gmail.com`, width / 2, currentY + 18);
+    ctx.fillText(`${t.generated_with} Briefing 5W3H • Luccas Magalhães Bezerra • luccasmagal@gmail.com`, width / 2, footerY);
 
     return canvas;
 }
@@ -545,3 +557,403 @@ window.addEventListener('scroll', () => {
     const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
     bar.style.width = `${pct}%`;
 }, { passive: true });
+
+// Tema automático por período do dia (Escuro das 18:00 às 05:59)
+function applyAutoTheme() {
+    const hour = new Date().getHours();
+    const isNight = hour >= 18 || hour < 6;
+    document.documentElement.setAttribute('data-theme', isNight ? 'dark' : 'light');
+}
+
+applyAutoTheme();
+setInterval(applyAutoTheme, 60 * 1000); // Reavalia a cada minuto caso o usuário fique com a aba aberta
+
+// Scroll Reveal elegante para as seções do formulário
+function setupScrollReveal() {
+    const sections = document.querySelectorAll('.form-section');
+    if (!sections.length) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    sections.forEach((sec, index) => {
+        sec.classList.add('reveal-pending');
+        // Primeira seção (e segunda se já estiver no viewport) entra imediatamente com fade suave
+        if (index === 0) {
+            requestAnimationFrame(() => {
+                setTimeout(() => sec.classList.add('reveal-visible'), 60);
+            });
+        } else {
+            revealObserver.observe(sec);
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', setupScrollReveal);
+
+// Intro / Loading Screen Elegante (v3.3)
+function runIntroLoader() {
+    const loader = document.getElementById('intro-loader');
+    if (!loader) return;
+
+    const subtitleEl = document.getElementById('intro-subtitle');
+    const metaEl = document.getElementById('intro-meta');
+    const isPt = (typeof currentLang !== 'undefined' ? currentLang : 'pt') === 'pt';
+
+    if (subtitleEl) {
+        subtitleEl.textContent = isPt
+            ? 'Planejamento Estratégico para Projetos Criativos'
+            : 'Strategic Planning for Creative Projects';
+    }
+    if (metaEl) {
+        metaEl.textContent = isPt
+            ? 'Preparando ambiente de trabalho...'
+            : 'Preparing workspace...';
+    }
+
+    document.body.classList.add('is-loading');
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const duration = reducedMotion ? 250 : 1900;
+
+    setTimeout(() => {
+        loader.classList.add('is-hidden');
+        document.body.classList.remove('is-loading');
+        setTimeout(() => {
+            loader.remove();
+        }, 750);
+    }, duration);
+}
+
+document.addEventListener('DOMContentLoaded', runIntroLoader);
+
+// ==========================================================================
+// v4.0 — Progresso Real, Toast de Feedback & Auto-Save Local
+// ==========================================================================
+const STORAGE_KEY = 'briefing_5w3h_draft_v4';
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+function updateCompletionIndicator() {
+    const total = SECTION_SCHEMA.length;
+    const filled = document.querySelectorAll('.nav-item.filled').length;
+    const pct = Math.round((filled / total) * 100);
+    const textEl = document.getElementById('completion-text');
+    const fillEl = document.getElementById('completion-fill');
+    const isPt = currentLang === 'pt';
+
+    if (textEl) {
+        textEl.textContent = isPt ? `${filled}/${total} seções` : `${filled}/${total} sections`;
+    }
+    if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+    }
+}
+
+function saveDraft() {
+    if (!form) return;
+    const data = {};
+    new FormData(form).forEach((value, key) => {
+        data[key] = value;
+    });
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {}
+}
+
+function loadDraft() {
+    if (!form) return;
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        Object.entries(data).forEach(([key, value]) => {
+            const field = form.elements.namedItem(key);
+            if (field && value !== undefined && value !== null) {
+                field.value = value;
+            }
+        });
+    } catch (e) {}
+}
+
+// Conecta ao ciclo existente de forma limpa
+const _origUpdateLive = updateLivePreviewAndStatus;
+updateLivePreviewAndStatus = function() {
+    _origUpdateLive();
+    updateCompletionIndicator();
+    saveDraft();
+};
+
+const _origClearForm = clearForm;
+clearForm = function() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    _origClearForm();
+    updateCompletionIndicator();
+    showToast(currentLang === 'pt' ? 'Formulário limpo com sucesso.' : 'Form cleared.');
+};
+
+const _origDownloadPNG = downloadPNG;
+downloadPNG = function() {
+    _origDownloadPNG();
+    showToast(currentLang === 'pt' ? 'PNG em alta resolução baixado!' : 'High-res PNG downloaded!');
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadDraft();
+    updateLivePreviewAndStatus();
+});
+
+// ==========================================================================
+// v6.2 — Gerador de Briefing Aleatório (preenche tudo, exceto Notas Adicionais)
+// ==========================================================================
+const RANDOM_BRIEFING_PRESETS = {
+    pt: [
+        {
+            project_name: "Rebranding Linha Urbana — Café Torra Sul",
+            project_type: "Branding / Identidade Visual",
+            project_description: "Renovação completa da identidade visual para a linha de cafés especiais em grãos e moído, buscando presença moderna em gôndolas e no e-commerce.",
+            client_name: "Mariana Costa",
+            client_contact: "mariana@torrasul.com.br • (44) 99812-3456",
+            client_industry: "Alimentos & Bebidas",
+            deliverables: "Logo principal e variações, paleta de cores, tipografia, manual de marca (PDF) e 4 rótulos de embalagem.",
+            key_messages: "Café artesanal de origem controlada, torra fresca e sabor equilibrado para o dia a dia.",
+            target_audience: "Consumidores urbanos apaixonados por café especial",
+            audience_age: "25–42 anos",
+            audience_characteristics: "Renda média-alta, valorizam produtos locais, design limpo e praticidade no preparo.",
+            distribution_channels: "Instagram, site próprio, Mercado Livre e cafeterias parceiras.",
+            location: "Sul e Sudeste do Brasil",
+            start_date: "2027-01-12",
+            end_date: "2027-02-26",
+            deadlines: "Apresentação de conceitos: 22/01 • Ajustes: 05/02 • Arquivos finais: 26/02.",
+            objectives: "Reposicionar a marca como referência em café especial acessível e aumentar a percepção de valor.",
+            goals: "+30% de conversão nas páginas de produto e padronização de toda a comunicação visual.",
+            style: "Minimalista, editorial, orgânico e sofisticado",
+            tone: "Acolhedor, direto e confiante",
+            color_palette: "Preto carvão (#18181b), bege areia (#e7e0d2) e verde oliva escuro (#3f4a3c)",
+            fonts: "Playfair Display para títulos e Inter para textos corridos.",
+            budget_range: "R$ 6.500 - R$ 9.000",
+            budget_currency: "BRL",
+            budget_notes: "Pagamento 50% na aprovação do briefing e 50% na entrega final.",
+            quantity_items: "1 manual de marca, 4 rótulos e 6 templates para redes sociais.",
+            revision_rounds: "Até 3 rodadas de revisão incluídas.",
+            quantity_notes: "Arquivos finais em PDF/X-1a (CMYK) para gráfica e PNG/SVG para digital."
+        },
+        {
+            project_name: "Campanha de Lançamento — App FinUp",
+            project_type: "Digital / Social Media",
+            project_description: "Série de peças digitais para o lançamento do novo aplicativo de controle financeiro pessoal focado em autônomos e freelancers.",
+            client_name: "Rafael Oliveira",
+            client_contact: "rafael@finup.app • (11) 98765-4321",
+            client_industry: "Tecnologia / Fintech",
+            deliverables: "Kit de lançamento com carrosséis educativos, banners para loja de apps e criativos de tráfego pago.",
+            key_messages: "Controle seu fluxo de caixa em 2 minutos por dia, sem planilhas complexas.",
+            target_audience: "Profissionais autônomos, freelancers e MEIs",
+            audience_age: "22–38 anos",
+            audience_characteristics: "Conectados, lidam com renda variável e buscam clareza financeira pelo celular.",
+            distribution_channels: "Instagram, LinkedIn, TikTok, Google Play e App Store.",
+            location: "Brasil (nacional)",
+            start_date: "2027-01-18",
+            end_date: "2027-02-14",
+            deadlines: "KV principal: 25/01 • Lote de posts: 04/02 • Entrega total: 14/02.",
+            objectives: "Gerar reconhecimento de marca e impulsionar os primeiros 10 mil downloads.",
+            goals: "CTR acima de 2,5% nos anúncios e taxa de instalação superior a 18%.",
+            style: "Moderno, alto contraste, geométrico e objetivo",
+            tone: "Prático, inteligente e sem jargões bancários",
+            color_palette: "Grafite (#0f172a), branco puro (#ffffff) e verde esmeralda (#10b981)",
+            fonts: "Plus Jakarta Sans e Inter.",
+            budget_range: "R$ 4.000 - R$ 5.800",
+            budget_currency: "BRL",
+            budget_notes: "Verba exclusiva para criação; mídia paga gerenciada internamente.",
+            quantity_items: "12 posts (feed/carrossel), 6 stories e 5 banners estáticos.",
+            revision_rounds: "Até 2 rodadas de revisão por lote.",
+            quantity_notes: "Desdobramentos em 1080×1080, 1080×1350 e 1080×1920."
+        },
+        {
+            project_name: "Landing Page Institucional — Clínica Vértice",
+            project_type: "Web Design",
+            project_description: "Criação do layout responsivo e direção visual para a nova página de agendamento de consultas e apresentação das especialidades da clínica.",
+            client_name: "Dr. Henrique Almeida",
+            client_contact: "contato@clinicavertice.com.br • (41) 99123-7788",
+            client_industry: "Saúde & Bem-estar",
+            deliverables: "Wireframe, design UI desktop e mobile (Figma) e guia de componentes.",
+            key_messages: "Atendimento humanizado, diagnóstico preciso e agendamento rápido online.",
+            target_audience: "Pacientes adultos e famílias buscando atendimento especializado",
+            audience_age: "30–60 anos",
+            audience_characteristics: "Priorizam credibilidade, clareza de informações e facilidade para agendar pelo WhatsApp.",
+            distribution_channels: "Site oficial, Google Ads e link da bio no Instagram.",
+            location: "Curitiba e Região Metropolitana - PR",
+            start_date: "2027-02-01",
+            end_date: "2027-03-05",
+            deadlines: "Wireframe: 08/02 • Layout desktop: 19/02 • Mobile + handoff: 05/03.",
+            objectives: "Transmitir autoridade médica e facilitar o primeiro contato do paciente.",
+            goals: "Aumentar em 40% os agendamentos vindos da busca orgânica.",
+            style: "Limpo, sereno, arquitetônico e confiável",
+            tone: "Respeitoso, claro e acolhedor",
+            color_palette: "Azul petróleo (#164e63), cinza gelo (#f4f4f5) e branco (#ffffff)",
+            fonts: "Montserrat para títulos e Inter para leitura.",
+            budget_range: "R$ 5.500 - R$ 8.000",
+            budget_currency: "BRL",
+            budget_notes: "Inclui apenas design UI/UX; desenvolvimento em etapa posterior.",
+            quantity_items: "1 landing page completa com 7 seções (versões desktop e mobile).",
+            revision_rounds: "Até 3 rodadas de ajustes.",
+            quantity_notes: "Handoff organizado com assets em SVG e WebP otimizados."
+        }
+    ],
+    en: [
+        {
+            project_name: "Urban Line Rebranding — South Roast Coffee",
+            project_type: "Branding / Visual Identity",
+            project_description: "Full visual identity refresh for a specialty whole-bean and ground coffee line targeting modern retail shelves and e-commerce.",
+            client_name: "Claire Bennett",
+            client_contact: "claire@southroast.co • +1 (415) 555-0194",
+            client_industry: "Food & Beverage",
+            deliverables: "Primary logo and variants, color palette, typography, brand guidelines (PDF), and 4 packaging labels.",
+            key_messages: "Small-batch single-origin coffee roasted fresh for everyday balance.",
+            target_audience: "Urban specialty coffee enthusiasts",
+            audience_age: "25–42",
+            audience_characteristics: "Mid-to-high income, value local craft, clean design, and convenient brewing.",
+            distribution_channels: "Instagram, DTC website, Amazon, and partner cafés.",
+            location: "United States (West Coast)",
+            start_date: "2027-01-12",
+            end_date: "2027-02-26",
+            deadlines: "Concept deck: Jan 22 • Revisions: Feb 05 • Final files: Feb 26.",
+            objectives: "Reposition the brand as an accessible specialty coffee leader.",
+            goals: "+30% product page conversion and unified visual consistency.",
+            style: "Minimalist, editorial, organic, and refined",
+            tone: "Warm, straightforward, and confident",
+            color_palette: "Charcoal (#18181b), warm sand (#e7e0d2), and deep olive (#3f4a3c)",
+            fonts: "Playfair Display for headlines and Inter for body copy.",
+            budget_range: "$3,500 - $5,000",
+            budget_currency: "USD",
+            budget_notes: "50% upfront on approval, 50% on final delivery.",
+            quantity_items: "1 brand book, 4 packaging labels, and 6 social templates.",
+            revision_rounds: "Up to 3 revision rounds included.",
+            quantity_notes: "Print-ready CMYK PDFs plus PNG/SVG digital exports."
+        }
+    ]
+};
+
+function fillRandomBriefing() {
+    if (!form) return;
+    const pool = RANDOM_BRIEFING_PRESETS[currentLang] || RANDOM_BRIEFING_PRESETS.pt;
+    const preset = pool[Math.floor(Math.random() * pool.length)];
+
+    Object.entries(preset).forEach(([key, value]) => {
+        if (key === 'additional_info') return; // Nunca preenche Notas Adicionais
+        const field = form.elements.namedItem(key);
+        if (field) {
+            field.value = value;
+        }
+    });
+
+    // Garante que Notas Adicionais permaneça limpa/inalterada
+    const notesField = form.elements.namedItem('additional_info');
+    if (notesField) notesField.value = '';
+
+    updateLivePreviewAndStatus();
+    if (typeof showToast === 'function') {
+        showToast(currentLang === 'pt'
+            ? 'Briefing aleatório preenchido (Notas mantidas vazias).'
+            : 'Random briefing filled (Notes left blank).');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const randomBtn = document.getElementById('btn-random');
+    if (randomBtn) {
+        randomBtn.addEventListener('click', fillRandomBriefing);
+    }
+});
+
+// ==========================================================================
+// v6.3 — Gerador de Documento PDF Universal (Interface Editorial Limpa)
+// ==========================================================================
+function buildPrintDocumentHTML() {
+    const t = translations[currentLang];
+    const formData = new FormData(form);
+    const today = new Date().toLocaleDateString(currentLang === 'pt' ? 'pt-BR' : 'en-US');
+    const projectName = (formData.get('project_name') || '').toString().trim();
+
+    let sectionsHtml = '';
+    SECTION_SCHEMA.forEach(sec => {
+        let fieldsHtml = '';
+        sec.fields.forEach(fieldKey => {
+            const rawVal = (formData.get(fieldKey) || '').toString().trim();
+            const isFull = sec.fields.length === 1 ||
+                ['project_description', 'audience_characteristics', 'distribution_channels',
+                 'deadlines', 'objectives', 'goals', 'fonts', 'budget_notes',
+                 'quantity_notes', 'additional_info'].includes(fieldKey);
+            const valueHtml = rawVal
+                ? `<div class="pdf-value">${escapeHtml(rawVal)}</div>`
+                : `<div class="pdf-value is-empty">${currentLang === 'pt' ? 'Não informado' : 'Not provided'}</div>`;
+            fieldsHtml += `
+                <div class="pdf-field ${isFull ? 'pdf-field-full' : ''}">
+                    <div class="pdf-label">${t[fieldKey]}</div>
+                    ${valueHtml}
+                </div>`;
+        });
+
+        sectionsHtml += `
+            <section class="pdf-section">
+                <div class="pdf-section-head">
+                    <span class="pdf-sec-num">${sec.num}</span>
+                    <span class="pdf-sec-title">${t[sec.key]}</span>
+                </div>
+                <div class="pdf-grid">${fieldsHtml}</div>
+            </section>`;
+    });
+
+    return `
+        <header class="pdf-header">
+            <div class="pdf-brand">
+                <h1>Briefing 5W3H</h1>
+                <p>${t.subtitle}</p>
+            </div>
+            <div class="pdf-meta">
+                ${projectName ? `<div><strong>${escapeHtml(projectName)}</strong></div>` : ''}
+                <div>${currentLang === 'pt' ? 'Emitido em' : 'Issued on'}: ${today}</div>
+            </div>
+        </header>
+        <main>${sectionsHtml}</main>
+        <footer class="pdf-footer">
+            <span>${t.generated_with} <strong>Briefing 5W3H</strong></span>
+            <span>Luccas Magalhães Bezerra • luccasmagal@gmail.com</span>
+        </footer>
+    `;
+}
+
+function exportUniversalPDF() {
+    const container = document.getElementById('print-document');
+    if (container) {
+        container.innerHTML = buildPrintDocumentHTML();
+    }
+    window.print();
+}
+
+// Atualiza o documento de impressão automaticamente caso o usuário aperte Ctrl+P
+window.addEventListener('beforeprint', () => {
+    const container = document.getElementById('print-document');
+    if (container) {
+        container.innerHTML = buildPrintDocumentHTML();
+    }
+});

@@ -6,8 +6,31 @@
     <title>Briefing 5W3H — Planejamento Estratégico para Projetos Criativos</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function() {
+            var h = new Date().getHours();
+            document.documentElement.setAttribute('data-theme', (h >= 18 || h < 6) ? 'dark' : 'light');
+        })();
+    </script>
 </head>
 <body>
+    <!-- Intro / Loading Screen Elegante (v3.3) -->
+    <div id="intro-loader" class="intro-loader" aria-live="polite">
+        <div class="intro-inner">
+            <div class="intro-logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>
+                </svg>
+            </div>
+            <h2 class="intro-title">Briefing 5W3H</h2>
+            <p class="intro-subtitle" id="intro-subtitle">Planejamento Estratégico para Projetos Criativos</p>
+            <div class="intro-bar-track" aria-hidden="true">
+                <div class="intro-bar-fill"></div>
+            </div>
+            <span class="intro-meta" id="intro-meta">Preparando ambiente de trabalho...</span>
+        </div>
+    </div>
+
     <!-- Topbar -->
     <header class="topbar">
         <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -20,12 +43,20 @@
             <div class="brand-text">
                 <div class="brand-title-row">
                     <h1>Briefing 5W3H</h1>
-                    <span class="brand-badge">v3.0 • Graphic Design</span>
+                    <span class="brand-badge">5W3H</span>
                 </div>
                 <p class="subtitle" data-key="subtitle">Planejamento Estratégico para Projetos Criativos</p>
             </div>
         </div>
 
+        <div class="topbar-right">
+            <div class="completion-pill" title="Progresso de preenchimento do briefing">
+                <span id="completion-text">0/11 seções</span>
+                <div class="completion-track">
+                    <div class="completion-fill" id="completion-fill"></div>
+                </div>
+            </div>
+        </div>
     </header>
 
     <!-- Main 3-column Layout -->
@@ -372,8 +403,8 @@
             <h3 class="preview-heading" data-key="preview_title">Pré-visualização do Documento A4</h3>
 
             <div class="action-stack">
-                <button type="button" id="btn-generate" class="btn btn-primary" data-key="generate">Gerar PNG</button>
-                <button type="button" id="btn-pdf" class="btn btn-outline" data-key="download_pdf">Baixar PDF</button>
+                <button type="button" id="btn-pdf" class="btn btn-primary" data-key="download_pdf">Baixar PDF</button>
+                <button type="button" id="btn-random" class="btn btn-outline" data-key="random_briefing">Briefing Aleatório</button>
                 <button type="button" id="btn-clear" class="btn btn-outline" data-key="clear">Limpar Formulário</button>
             </div>
 
@@ -389,23 +420,8 @@
         </aside>
     </div>
 
-    <!-- Modal for Full-Size PNG Preview -->
-    <div id="preview-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modal-title" data-key="modal_title">Preview do PNG (A4)</h3>
-                <button type="button" class="modal-close" id="modal-close">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div id="preview-container"></div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" id="btn-download" class="btn btn-primary" data-key="download">Baixar PNG</button>
-            </div>
-        </div>
-    </div>
-
-
+    <!-- Documento Universal Formatado para PDF / Impressão (v6.0) -->
+    <div id="print-document" class="print-document" aria-hidden="true"></div>
 
     <!-- Print-only attribution footer (appears on PDF/Print) -->
     <div class="print-brand-footer">
@@ -425,6 +441,7 @@
         <a href="mailto:luccasmagal@gmail.com">luccasmagal@gmail.com</a>
     </footer>
 
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="main.js"></script>
 </body>
 </html>
