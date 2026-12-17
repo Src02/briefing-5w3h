@@ -84,6 +84,7 @@ const translations = {
         download: "Baixar PNG",
         doc_title: "Briefing 5W3H — Planejamento Estratégico",
         created_by: "Desenvolvido por",
+        generated_with: "Gerado via",
         page_title: "Briefing 5W3H — Planejamento Estratégico para Projetos Criativos",
         opt_select: "Selecione...",
         opt_branding: "Branding / Identidade Visual",
@@ -190,6 +191,7 @@ const translations = {
         download: "Download PNG",
         doc_title: "5W3H Briefing — Strategic Planning",
         created_by: "Created by",
+        generated_with: "Generated with",
         page_title: "5W3H Briefing — Strategic Planning for Creative Projects",
         opt_select: "Select...",
         opt_branding: "Branding / Visual Identity",
@@ -243,7 +245,6 @@ const SECTION_SCHEMA = [
 ];
 
 const form = document.getElementById('briefing-form');
-const langBtns = document.querySelectorAll('.lang-btn');
 const navItems = document.querySelectorAll('.nav-item');
 const clearBtn = document.getElementById('btn-clear');
 const generateBtn = document.getElementById('btn-generate');
@@ -255,8 +256,6 @@ const previewContainer = document.getElementById('preview-container');
 const livePreviewBody = document.getElementById('live-preview-body');
 
 function detectUserLanguage() {
-    const saved = localStorage.getItem('briefing_lang');
-    if (saved === 'pt' || saved === 'en') return saved;
     const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
     return browserLang.startsWith('pt') ? 'pt' : 'en';
 }
@@ -275,10 +274,6 @@ function updateLanguage() {
     const t = translations[currentLang];
     document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
     if (t.page_title) document.title = t.page_title;
-
-    langBtns.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === currentLang);
-    });
 
     document.querySelectorAll('[data-key]').forEach(el => {
         const key = el.dataset.key;
@@ -336,14 +331,6 @@ function escapeHtml(text) {
 }
 
 function setupEventListeners() {
-    langBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            currentLang = btn.dataset.lang;
-            localStorage.setItem('briefing_lang', currentLang);
-            updateLanguage();
-        });
-    });
-
     form.addEventListener('input', updateLivePreviewAndStatus);
     form.addEventListener('change', updateLivePreviewAndStatus);
 
@@ -506,10 +493,17 @@ function buildCanvasFromForm(formData) {
         currentY += sec.height + 20;
     }
 
+    ctx.strokeStyle = CONFIG.border_color;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(pad, currentY + 2);
+    ctx.lineTo(width - pad, currentY + 2);
+    ctx.stroke();
+
     ctx.fillStyle = CONFIG.secondary_color;
-    ctx.font = `italic 16px ${CONFIG.font_family}`;
+    ctx.font = `500 15px ${CONFIG.font_family}`;
     ctx.textAlign = 'center';
-    ctx.fillText(t.doc_title, width / 2, currentY + 10);
+    ctx.fillText(`${t.generated_with} Briefing 5W3H • Luccas Magalhães Bezerra • luccasmagal@gmail.com`, width / 2, currentY + 18);
 
     return canvas;
 }

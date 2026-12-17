@@ -174,6 +174,11 @@ def generate_png():
                 y += 22
         y += 18
 
+    footer_prefix = 'Gerado via' if lang == 'pt' else 'Generated with'
+    footer_text = f"{footer_prefix} Briefing 5W3H • Luccas Magalhães Bezerra • luccasmagal@gmail.com"
+    draw.line([(padding, height - padding - 28), (width - padding, height - padding - 28)], fill='#e2e8f0', width=1)
+    draw.text((padding, height - padding - 18), footer_text, fill='#64748b', font=font_body)
+
     buffer = io.BytesIO()
     img.save(buffer, format='PNG')
     buffer.seek(0)
