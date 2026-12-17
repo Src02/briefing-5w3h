@@ -83,7 +83,42 @@ const translations = {
         download_pdf: "Baixar PDF",
         download: "Baixar PNG",
         doc_title: "Briefing 5W3H — Planejamento Estratégico",
-        created_by: "Desenvolvido por"
+        created_by: "Desenvolvido por",
+        page_title: "Briefing 5W3H — Planejamento Estratégico para Projetos Criativos",
+        opt_select: "Selecione...",
+        opt_branding: "Branding / Identidade Visual",
+        opt_print: "Publicidade Impressa",
+        opt_social: "Digital / Social Media",
+        opt_packaging: "Embalagem",
+        opt_web: "Web Design",
+        opt_uiux: "UI/UX Design",
+        opt_poster: "Poster / Flyer",
+        opt_other: "Outro",
+        ph_project_name: "Ex: Campanha de Verão 2026 - Resort Sol & Mar",
+        ph_project_description: "Descreva o projeto em detalhes...",
+        ph_client_name: "Nome completo",
+        ph_client_contact: "Email ou telefone",
+        ph_client_industry: "Ex: Varejo, Tecnologia, Saúde",
+        ph_deliverables: "Arquivos, formatos, quantidades...",
+        ph_key_messages: "O que deve ser comunicado...",
+        ph_target_audience: "Descrição do público",
+        ph_audience_age: "Ex: 18-35 anos",
+        ph_audience_characteristics: "Gênero, renda, interesses, valores...",
+        ph_distribution_channels: "Onde o projeto será veiculado...",
+        ph_location: "Cidade, país, região...",
+        ph_deadlines: "Entregas, revisões, aprovações...",
+        ph_objectives: "O que se espera alcançar...",
+        ph_goals: "Métricas, KPIs, resultados...",
+        ph_style: "Minimalista, moderno, clássico...",
+        ph_tone: "Formal, descontraído, profissional...",
+        ph_color_palette: "Cores principais e secundárias",
+        ph_fonts: "Fontes principais e secundárias...",
+        ph_budget_range: "Ex: R$ 5.000 - R$ 10.000",
+        ph_budget_notes: "Restrições, expectativas...",
+        ph_quantity_items: "Ex: 10 posts, 3 banners, 5 páginas...",
+        ph_revision_rounds: "Ex: Até 3 rodadas de ajustes",
+        ph_quantity_notes: "Desdobramentos de tamanho, idiomas, versões...",
+        ph_additional_info: "Qualquer outra informação relevante..." 
     },
     en: {
         subtitle: "Strategic Planning for Creative Projects",
@@ -154,7 +189,42 @@ const translations = {
         download_pdf: "Download PDF",
         download: "Download PNG",
         doc_title: "5W3H Briefing — Strategic Planning",
-        created_by: "Created by"
+        created_by: "Created by",
+        page_title: "5W3H Briefing — Strategic Planning for Creative Projects",
+        opt_select: "Select...",
+        opt_branding: "Branding / Visual Identity",
+        opt_print: "Print Advertising",
+        opt_social: "Digital / Social Media",
+        opt_packaging: "Packaging",
+        opt_web: "Web Design",
+        opt_uiux: "UI/UX Design",
+        opt_poster: "Poster / Flyer",
+        opt_other: "Other",
+        ph_project_name: "e.g., Summer Campaign 2026 - Sun & Sea Resort",
+        ph_project_description: "Describe the project in detail...",
+        ph_client_name: "Full name",
+        ph_client_contact: "Email or phone",
+        ph_client_industry: "e.g., Retail, Technology, Healthcare",
+        ph_deliverables: "Files, formats, quantities...",
+        ph_key_messages: "What needs to be communicated...",
+        ph_target_audience: "Audience description",
+        ph_audience_age: "e.g., 18-35 years old",
+        ph_audience_characteristics: "Gender, income, interests, values...",
+        ph_distribution_channels: "Where the project will be published...",
+        ph_location: "City, country, region...",
+        ph_deadlines: "Deliveries, revisions, approvals...",
+        ph_objectives: "What you expect to achieve...",
+        ph_goals: "Metrics, KPIs, results...",
+        ph_style: "Minimalist, modern, classic...",
+        ph_tone: "Formal, casual, professional...",
+        ph_color_palette: "Primary and secondary colors",
+        ph_fonts: "Primary and secondary fonts...",
+        ph_budget_range: "e.g., $1,000 - $2,500",
+        ph_budget_notes: "Constraints, expectations...",
+        ph_quantity_items: "e.g., 10 posts, 3 banners, 5 pages...",
+        ph_revision_rounds: "e.g., Up to 3 revision rounds",
+        ph_quantity_notes: "Size variations, languages, versions...",
+        ph_additional_info: "Any other relevant information..." 
     }
 };
 
@@ -184,7 +254,14 @@ const downloadBtn = document.getElementById('btn-download');
 const previewContainer = document.getElementById('preview-container');
 const livePreviewBody = document.getElementById('live-preview-body');
 
-let currentLang = 'pt';
+function detectUserLanguage() {
+    const saved = localStorage.getItem('briefing_lang');
+    if (saved === 'pt' || saved === 'en') return saved;
+    const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    return browserLang.startsWith('pt') ? 'pt' : 'en';
+}
+
+let currentLang = detectUserLanguage();
 let generatedCanvas = null;
 
 function init() {
@@ -195,14 +272,25 @@ function init() {
 }
 
 function updateLanguage() {
+    const t = translations[currentLang];
+    document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+    if (t.page_title) document.title = t.page_title;
+
     langBtns.forEach(btn => {
         btn.classList.toggle('active', btn.dataset.lang === currentLang);
     });
 
     document.querySelectorAll('[data-key]').forEach(el => {
         const key = el.dataset.key;
-        if (translations[currentLang][key]) {
-            el.textContent = translations[currentLang][key];
+        if (t[key]) {
+            el.textContent = t[key];
+        }
+    });
+
+    document.querySelectorAll('[data-placeholder]').forEach(el => {
+        const key = el.dataset.placeholder;
+        if (t[key]) {
+            el.setAttribute('placeholder', t[key]);
         }
     });
 
@@ -251,6 +339,7 @@ function setupEventListeners() {
     langBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             currentLang = btn.dataset.lang;
+            localStorage.setItem('briefing_lang', currentLang);
             updateLanguage();
         });
     });
@@ -294,7 +383,6 @@ function setupScrollSpy() {
 
 function clearForm() {
     form.reset();
-    currentLang = 'pt';
     updateLanguage();
     modal.classList.remove('active');
     generatedCanvas = null;

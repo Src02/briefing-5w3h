@@ -19,7 +19,7 @@
             <div class="brand-text">
                 <div class="brand-title-row">
                     <h1>Briefing 5W3H</h1>
-                    <span class="brand-badge">v2.3 • Graphic Design</span>
+                    <span class="brand-badge">v2.0 • Graphic Design</span>
                 </div>
                 <p class="subtitle" data-key="subtitle">Planejamento Estratégico para Projetos Criativos</p>
             </div>
@@ -154,25 +154,25 @@
                     </div>
                     <div class="form-group">
                         <label for="project_name" class="form-label" data-key="project_name">Nome do Projeto</label>
-                        <input type="text" id="project_name" name="project_name" class="form-input" placeholder="Ex: Campanha de Verão 2026 - Resort Sol & Mar">
+                        <input type="text" id="project_name" name="project_name" class="form-input" data-placeholder="ph_project_name" placeholder="Ex: Campanha de Verão 2026 - Resort Sol & Mar">
                     </div>
                     <div class="form-group">
                         <label for="project_type" class="form-label" data-key="project_type">Tipo de Projeto</label>
                         <select id="project_type" name="project_type" class="form-select">
-                            <option value="">Selecione...</option>
-                            <option value="Branding / Identidade Visual">Branding / Identidade Visual</option>
-                            <option value="Publicidade Impressa">Publicidade Impressa</option>
-                            <option value="Digital / Social Media">Digital / Social Media</option>
-                            <option value="Embalagem">Embalagem</option>
-                            <option value="Web Design">Web Design</option>
-                            <option value="UI/UX Design">UI/UX Design</option>
-                            <option value="Poster / Flyer">Poster / Flyer</option>
-                            <option value="Outro">Outro</option>
+                            <option value="" data-key="opt_select">Selecione...</option>
+                            <option value="Branding / Identidade Visual" data-key="opt_branding">Branding / Identidade Visual</option>
+                            <option value="Publicidade Impressa" data-key="opt_print">Publicidade Impressa</option>
+                            <option value="Digital / Social Media" data-key="opt_social">Digital / Social Media</option>
+                            <option value="Embalagem" data-key="opt_packaging">Embalagem</option>
+                            <option value="Web Design" data-key="opt_web">Web Design</option>
+                            <option value="UI/UX Design" data-key="opt_uiux">UI/UX Design</option>
+                            <option value="Poster / Flyer" data-key="opt_poster">Poster / Flyer</option>
+                            <option value="Outro" data-key="opt_other">Outro</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label for="project_description" class="form-label" data-key="project_description">Descrição Detalhada</label>
-                        <textarea id="project_description" name="project_description" class="form-textarea" rows="4" placeholder="Descreva o projeto em detalhes..."></textarea>
+                        <textarea id="project_description" name="project_description" class="form-textarea" rows="4" data-placeholder="ph_project_description" placeholder="Descreva o projeto em detalhes..."></textarea>
                     </div>
                 </section>
 
@@ -184,16 +184,16 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="client_name" class="form-label" data-key="client_name">Nome do Cliente</label>
-                            <input type="text" id="client_name" name="client_name" class="form-input" placeholder="Nome completo">
+                            <input type="text" id="client_name" name="client_name" class="form-input" data-placeholder="ph_client_name" placeholder="Nome completo">
                         </div>
                         <div class="form-group">
                             <label for="client_contact" class="form-label" data-key="client_contact">Contato (E-mail/Tel)</label>
-                            <input type="text" id="client_contact" name="client_contact" class="form-input" placeholder="Email ou telefone">
+                            <input type="text" id="client_contact" name="client_contact" class="form-input" data-placeholder="ph_client_contact" placeholder="Email ou telefone">
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="client_industry" class="form-label" data-key="client_industry">Setor / Indústria</label>
-                        <input type="text" id="client_industry" name="client_industry" class="form-input" placeholder="Ex: Varejo, Tecnologia, Saúde">
+                        <input type="text" id="client_industry" name="client_industry" class="form-input" data-placeholder="ph_client_industry" placeholder="Ex: Varejo, Tecnologia, Saúde">
                     </div>
                 </section>
 
@@ -205,11 +205,11 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="deliverables" class="form-label" data-key="deliverables">Entregáveis</label>
-                            <textarea id="deliverables" name="deliverables" class="form-textarea" rows="3" placeholder="Arquivos, formatos, quantidades..."></textarea>
+                            <textarea id="deliverables" name="deliverables" class="form-textarea" rows="3" data-placeholder="ph_deliverables" placeholder="Arquivos, formatos, quantidades..."></textarea>
                         </div>
                         <div class="form-group">
                             <label for="key_messages" class="form-label" data-key="key_messages">Mensagens Chave</label>
-                            <textarea id="key_messages" name="key_messages" class="form-textarea" rows="3" placeholder="O que deve ser comunicado..."></textarea>
+                            <textarea id="key_messages" name="key_messages" class="form-textarea" rows="3" data-placeholder="ph_key_messages" placeholder="O que deve ser comunicado..."></textarea>
                         </div>
                     </div>
                 </section>
@@ -222,16 +222,16 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="target_audience" class="form-label" data-key="target_audience">Público-Alvo</label>
-                            <input type="text" id="target_audience" name="target_audience" class="form-input" placeholder="Descrição do público">
+                            <input type="text" id="target_audience" name="target_audience" class="form-input" data-placeholder="ph_target_audience" placeholder="Descrição do público">
                         </div>
                         <div class="form-group">
                             <label for="audience_age" class="form-label" data-key="audience_age">Faixa Etária</label>
-                            <input type="text" id="audience_age" name="audience_age" class="form-input" placeholder="Ex: 18-35 anos">
+                            <input type="text" id="audience_age" name="audience_age" class="form-input" data-placeholder="ph_audience_age" placeholder="Ex: 18-35 anos">
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="audience_characteristics" class="form-label" data-key="audience_characteristics">Características do Público</label>
-                        <textarea id="audience_characteristics" name="audience_characteristics" class="form-textarea" rows="3" placeholder="Gênero, renda, interesses, valores..."></textarea>
+                        <textarea id="audience_characteristics" name="audience_characteristics" class="form-textarea" rows="3" data-placeholder="ph_audience_characteristics" placeholder="Gênero, renda, interesses, valores..."></textarea>
                     </div>
                 </section>
 
@@ -242,11 +242,11 @@
                     </div>
                     <div class="form-group">
                         <label for="distribution_channels" class="form-label" data-key="distribution_channels">Canais de Distribuição</label>
-                        <textarea id="distribution_channels" name="distribution_channels" class="form-textarea" rows="3" placeholder="Onde o projeto será veiculado..."></textarea>
+                        <textarea id="distribution_channels" name="distribution_channels" class="form-textarea" rows="3" data-placeholder="ph_distribution_channels" placeholder="Onde o projeto será veiculado..."></textarea>
                     </div>
                     <div class="form-group">
                         <label for="location" class="form-label" data-key="location">Localização</label>
-                        <input type="text" id="location" name="location" class="form-input" placeholder="Cidade, país, região...">
+                        <input type="text" id="location" name="location" class="form-input" data-placeholder="ph_location" placeholder="Cidade, país, região...">
                     </div>
                 </section>
 
@@ -267,7 +267,7 @@
                     </div>
                     <div class="form-group">
                         <label for="deadlines" class="form-label" data-key="deadlines">Prazos Importantes</label>
-                        <textarea id="deadlines" name="deadlines" class="form-textarea" rows="3" placeholder="Entregas, revisões, aprovações..."></textarea>
+                        <textarea id="deadlines" name="deadlines" class="form-textarea" rows="3" data-placeholder="ph_deadlines" placeholder="Entregas, revisões, aprovações..."></textarea>
                     </div>
                 </section>
 
@@ -278,11 +278,11 @@
                     </div>
                     <div class="form-group">
                         <label for="objectives" class="form-label" data-key="objectives">Objetivos Principais</label>
-                        <textarea id="objectives" name="objectives" class="form-textarea" rows="3" placeholder="O que se espera alcançar..."></textarea>
+                        <textarea id="objectives" name="objectives" class="form-textarea" rows="3" data-placeholder="ph_objectives" placeholder="O que se espera alcançar..."></textarea>
                     </div>
                     <div class="form-group">
                         <label for="goals" class="form-label" data-key="goals">Metas Específicas</label>
-                        <textarea id="goals" name="goals" class="form-textarea" rows="2" placeholder="Métricas, KPIs, resultados..."></textarea>
+                        <textarea id="goals" name="goals" class="form-textarea" rows="2" data-placeholder="ph_goals" placeholder="Métricas, KPIs, resultados..."></textarea>
                     </div>
                 </section>
 
@@ -294,20 +294,20 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="style" class="form-label" data-key="style">Estilo Visual</label>
-                            <input type="text" id="style" name="style" class="form-input" placeholder="Minimalista, moderno, clássico...">
+                            <input type="text" id="style" name="style" class="form-input" data-placeholder="ph_style" placeholder="Minimalista, moderno, clássico...">
                         </div>
                         <div class="form-group">
                             <label for="tone" class="form-label" data-key="tone">Tom de Voz</label>
-                            <input type="text" id="tone" name="tone" class="form-input" placeholder="Formal, descontraído, profissional...">
+                            <input type="text" id="tone" name="tone" class="form-input" data-placeholder="ph_tone" placeholder="Formal, descontraído, profissional...">
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="color_palette" class="form-label" data-key="color_palette">Paleta de Cores</label>
-                        <input type="text" id="color_palette" name="color_palette" class="form-input" placeholder="Cores principais e secundárias">
+                        <input type="text" id="color_palette" name="color_palette" class="form-input" data-placeholder="ph_color_palette" placeholder="Cores principais e secundárias">
                     </div>
                     <div class="form-group">
                         <label for="fonts" class="form-label" data-key="fonts">Tipografia</label>
-                        <textarea id="fonts" name="fonts" class="form-textarea" rows="2" placeholder="Fontes principais e secundárias..."></textarea>
+                        <textarea id="fonts" name="fonts" class="form-textarea" rows="2" data-placeholder="ph_fonts" placeholder="Fontes principais e secundárias..."></textarea>
                     </div>
                 </section>
 
@@ -319,7 +319,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="budget_range" class="form-label" data-key="budget_range">Faixa de Orçamento</label>
-                            <input type="text" id="budget_range" name="budget_range" class="form-input" placeholder="Ex: R$ 5.000 - R$ 10.000">
+                            <input type="text" id="budget_range" name="budget_range" class="form-input" data-placeholder="ph_budget_range" placeholder="Ex: R$ 5.000 - R$ 10.000">
                         </div>
                         <div class="form-group">
                             <label for="budget_currency" class="form-label" data-key="budget_currency">Moeda</label>
@@ -333,7 +333,7 @@
                     </div>
                     <div class="form-group">
                         <label for="budget_notes" class="form-label" data-key="budget_notes">Observações Financeiras</label>
-                        <textarea id="budget_notes" name="budget_notes" class="form-textarea" rows="2" placeholder="Restrições, expectativas..."></textarea>
+                        <textarea id="budget_notes" name="budget_notes" class="form-textarea" rows="2" data-placeholder="ph_budget_notes" placeholder="Restrições, expectativas..."></textarea>
                     </div>
                 </section>
 
@@ -345,16 +345,16 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="quantity_items" class="form-label" data-key="quantity_items">Quantidade de Peças / Telas</label>
-                            <input type="text" id="quantity_items" name="quantity_items" class="form-input" placeholder="Ex: 10 posts, 3 banners, 5 páginas...">
+                            <input type="text" id="quantity_items" name="quantity_items" class="form-input" data-placeholder="ph_quantity_items" placeholder="Ex: 10 posts, 3 banners, 5 páginas...">
                         </div>
                         <div class="form-group">
                             <label for="revision_rounds" class="form-label" data-key="revision_rounds">Rodadas de Revisão</label>
-                            <input type="text" id="revision_rounds" name="revision_rounds" class="form-input" placeholder="Ex: Até 3 rodadas de ajustes">
+                            <input type="text" id="revision_rounds" name="revision_rounds" class="form-input" data-placeholder="ph_revision_rounds" placeholder="Ex: Até 3 rodadas de ajustes">
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="quantity_notes" class="form-label" data-key="quantity_notes">Variações e Formatos</label>
-                        <textarea id="quantity_notes" name="quantity_notes" class="form-textarea" rows="2" placeholder="Desdobramentos de tamanho, idiomas, versões..."></textarea>
+                        <textarea id="quantity_notes" name="quantity_notes" class="form-textarea" rows="2" data-placeholder="ph_quantity_notes" placeholder="Desdobramentos de tamanho, idiomas, versões..."></textarea>
                     </div>
                 </section>
 
@@ -365,7 +365,7 @@
                     </div>
                     <div class="form-group">
                         <label for="additional_info" class="form-label" data-key="additional_info">Informações Adicionais</label>
-                        <textarea id="additional_info" name="additional_info" class="form-textarea" rows="4" placeholder="Qualquer outra informação relevante..."></textarea>
+                        <textarea id="additional_info" name="additional_info" class="form-textarea" rows="4" data-placeholder="ph_additional_info" placeholder="Qualquer outra informação relevante..."></textarea>
                     </div>
                 </section>
 
