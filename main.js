@@ -32,6 +32,8 @@ const translations = {
         nav_how_sub: "Estilo & Direção",
         nav_budget: "QUANTO",
         nav_budget_sub: "Orçamento",
+        nav_how_many: "QUANTOS",
+        nav_how_many_sub: "Volume & Revisões",
         nav_additional: "Notas Adicionais",
         desc_context: "Defina o nome, tipo e descrição principal do projeto",
         project_context: "Contexto do Projeto",
@@ -68,6 +70,10 @@ const translations = {
         budget_range: "Faixa de Orçamento",
         budget_currency: "Moeda",
         budget_notes: "Observações Financeiras",
+        how_many: "QUANTOS",
+        quantity_items: "Quantidade de Peças / Telas",
+        revision_rounds: "Rodadas de Revisão",
+        quantity_notes: "Variações e Formatos",
         additional_notes: "Notas Adicionais",
         additional_info: "Informações Adicionais",
         preview_title: "Pré-visualização do Documento A4",
@@ -97,6 +103,8 @@ const translations = {
         nav_how_sub: "Style & Direction",
         nav_budget: "HOW MUCH",
         nav_budget_sub: "Budget",
+        nav_how_many: "HOW MANY",
+        nav_how_many_sub: "Volume & Revisions",
         nav_additional: "Additional Notes",
         desc_context: "Define the project name, type and main description",
         project_context: "Project Context",
@@ -133,6 +141,10 @@ const translations = {
         budget_range: "Budget Range",
         budget_currency: "Currency",
         budget_notes: "Financial Notes",
+        how_many: "HOW MANY",
+        quantity_items: "Number of Assets / Screens",
+        revision_rounds: "Revision Rounds",
+        quantity_notes: "Variations & Formats",
         additional_notes: "Additional Notes",
         additional_info: "Additional Information",
         preview_title: "A4 Document Live Preview",
@@ -156,7 +168,8 @@ const SECTION_SCHEMA = [
     { id: 'sec-why', key: 'why', num: '07', fields: ['objectives', 'goals'] },
     { id: 'sec-how', key: 'how', num: '08', fields: ['style', 'tone', 'color_palette', 'fonts'] },
     { id: 'sec-budget', key: 'how_much', num: '09', fields: ['budget_range', 'budget_currency', 'budget_notes'] },
-    { id: 'sec-additional', key: 'additional_notes', num: '10', fields: ['additional_info'] }
+    { id: 'sec-how-many', key: 'how_many', num: '10', fields: ['quantity_items', 'revision_rounds', 'quantity_notes'] },
+    { id: 'sec-additional', key: 'additional_notes', num: '11', fields: ['additional_info'] }
 ];
 
 const form = document.getElementById('briefing-form');

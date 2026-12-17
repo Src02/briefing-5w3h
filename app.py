@@ -23,7 +23,8 @@ TRANSLATIONS = {
             'why': ('07', 'POR QUE (Objetivos)'),
             'how': ('08', 'COMO (Estilo)'),
             'how_much': ('09', 'QUANTO (Orçamento)'),
-            'additional': ('10', 'Observações Adicionais'),
+            'how_many': ('10', 'QUANTOS (Volume & Revisões)'),
+            'additional': ('11', 'Observações Adicionais'),
         },
         'fields': {
             'project_name': 'Nome do Projeto',
@@ -51,6 +52,9 @@ TRANSLATIONS = {
             'budget_range': 'Faixa de Orçamento',
             'budget_currency': 'Moeda',
             'budget_notes': 'Observações Financeiras',
+            'quantity_items': 'Quantidade de Peças / Telas',
+            'revision_rounds': 'Rodadas de Revisão',
+            'quantity_notes': 'Variações e Formatos',
             'additional_info': 'Informações Adicionais',
         }
     },
@@ -66,7 +70,8 @@ TRANSLATIONS = {
             'why': ('07', 'WHY (Objectives)'),
             'how': ('08', 'HOW (Style & Approach)'),
             'how_much': ('09', 'HOW MUCH (Budget)'),
-            'additional': ('10', 'Additional Notes'),
+            'how_many': ('10', 'HOW MANY (Volume & Revisions)'),
+            'additional': ('11', 'Additional Notes'),
         },
         'fields': {
             'project_name': 'Project Name',
@@ -94,6 +99,9 @@ TRANSLATIONS = {
             'budget_range': 'Budget Range',
             'budget_currency': 'Currency',
             'budget_notes': 'Financial Notes',
+            'quantity_items': 'Number of Assets / Screens',
+            'revision_rounds': 'Revision Rounds',
+            'quantity_notes': 'Variations & Formats',
             'additional_info': 'Additional Information',
         }
     }
@@ -109,6 +117,7 @@ FIELD_MAPPINGS = {
     'why': ['objectives', 'goals'],
     'how': ['style', 'tone', 'color_palette', 'fonts'],
     'how_much': ['budget_range', 'budget_currency', 'budget_notes'],
+    'how_many': ['quantity_items', 'revision_rounds', 'quantity_notes'],
     'additional': ['additional_info']
 }
 

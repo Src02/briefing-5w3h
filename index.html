@@ -19,7 +19,7 @@
             <div class="brand-text">
                 <div class="brand-title-row">
                     <h1>Briefing 5W3H</h1>
-                    <span class="brand-badge">v2.2 • Graphic Design</span>
+                    <span class="brand-badge">v2.0 • Graphic Design</span>
                 </div>
                 <p class="subtitle" data-key="subtitle">Planejamento Estratégico para Projetos Criativos</p>
             </div>
@@ -122,9 +122,19 @@
                     </span>
                     <span class="nav-status"></span>
                 </a>
-                <a href="#sec-additional" class="nav-item" data-target="sec-additional">
+                <a href="#sec-how-many" class="nav-item" data-target="sec-how-many">
                     <span class="nav-text">
                         <span class="nav-num">10.</span>
+                        <span class="nav-label-group">
+                            <span class="nav-label" data-key="nav_how_many">QUANTOS</span>
+                            <small data-key="nav_how_many_sub">Volume & Revisões</small>
+                        </span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+                <a href="#sec-additional" class="nav-item" data-target="sec-additional">
+                    <span class="nav-text">
+                        <span class="nav-num">11.</span>
                         <span class="nav-label" data-key="nav_additional">Notas Adicionais</span>
                     </span>
                     <span class="nav-status"></span>
@@ -328,9 +338,30 @@
                 </section>
 
                 <!-- Section 10 -->
+                <section id="sec-how-many" class="form-section" data-section="how_many">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">10 •</span> <span data-key="how_many">QUANTOS</span></h2>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quantity_items" class="form-label" data-key="quantity_items">Quantidade de Peças / Telas</label>
+                            <input type="text" id="quantity_items" name="quantity_items" class="form-input" placeholder="Ex: 10 posts, 3 banners, 5 páginas...">
+                        </div>
+                        <div class="form-group">
+                            <label for="revision_rounds" class="form-label" data-key="revision_rounds">Rodadas de Revisão</label>
+                            <input type="text" id="revision_rounds" name="revision_rounds" class="form-input" placeholder="Ex: Até 3 rodadas de ajustes">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity_notes" class="form-label" data-key="quantity_notes">Variações e Formatos</label>
+                        <textarea id="quantity_notes" name="quantity_notes" class="form-textarea" rows="2" placeholder="Desdobramentos de tamanho, idiomas, versões..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Section 11 -->
                 <section id="sec-additional" class="form-section" data-section="additional">
                     <div class="section-header">
-                        <h2 class="section-title"><span class="sec-num">10 •</span> <span data-key="additional_notes">Notas Adicionais</span></h2>
+                        <h2 class="section-title"><span class="sec-num">11 •</span> <span data-key="additional_notes">Notas Adicionais</span></h2>
                     </div>
                     <div class="form-group">
                         <label for="additional_info" class="form-label" data-key="additional_info">Informações Adicionais</label>
