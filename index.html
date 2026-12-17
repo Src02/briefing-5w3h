@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefing 5W3H — Planejamento Estratégico para Projetos Criativos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="topbar-brand">
+            <div class="brand-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <div class="brand-title-row">
+                    <h1>Briefing 5W3H</h1>
+                    <span class="brand-badge">v2.0 • Graphic Design</span>
+                </div>
+                <p class="subtitle" data-key="subtitle">Planejamento Estratégico para Projetos Criativos</p>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <div class="language-switch">
+                <button type="button" class="lang-btn active" data-lang="pt">PT-BR</button>
+                <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main 3-column Layout -->
+    <div class="app-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <a href="#sec-context" class="nav-item active" data-target="sec-context">
+                    <span class="nav-text">
+                        <span class="nav-num">01.</span>
+                        <span class="nav-label" data-key="nav_context">Contexto do Projeto</span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+                <a href="#sec-client" class="nav-item" data-target="sec-client">
+                    <span class="nav-text">
+                        <span class="nav-num">02.</span>
+                        <span class="nav-label" data-key="nav_client">Informações do Cliente</span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+                <a href="#sec-what" class="nav-item" data-target="sec-what">
+                    <span class="nav-text">
+                        <span class="nav-num">03.</span>
+                        <span class="nav-label-group">
+                            <span class="nav-label" data-key="nav_what">O QUE</span>
+                            <small data-key="nav_what_sub">Entregáveis</small>
+                        </span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+                <a href="#sec-who" class="nav-item" data-target="sec-who">
+                    <span class="nav-text">
+                        <span class="nav-num">04.</span>
+                        <span class="nav-label-group">
+                            <span class="nav-label" data-key="nav_who">QUEM</span>
+                            <small data-key="nav_who_sub">Público-Alvo</small>
+                        </span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+                <a href="#sec-where" class="nav-item" data-target="sec-where">
+                    <span class="nav-text">
+                        <span class="nav-num">05.</span>
+                        <span class="nav-label-group">
+                            <span class="nav-label" data-key="nav_where">ONDE</span>
+                            <small data-key="nav_where_sub">Distribuição</small>
+                        </span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+                <a href="#sec-when" class="nav-item" data-target="sec-when">
+                    <span class="nav-text">
+                        <span class="nav-num">06.</span>
+                        <span class="nav-label-group">
+                            <span class="nav-label" data-key="nav_when">QUANDO</span>
+                            <small data-key="nav_when_sub">Prazos & Cronograma</small>
+                        </span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+                <a href="#sec-why" class="nav-item" data-target="sec-why">
+                    <span class="nav-text">
+                        <span class="nav-num">07.</span>
+                        <span class="nav-label-group">
+                            <span class="nav-label" data-key="nav_why">POR QUE</span>
+                            <small data-key="nav_why_sub">Objetivos</small>
+                        </span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+                <a href="#sec-how" class="nav-item" data-target="sec-how">
+                    <span class="nav-text">
+                        <span class="nav-num">08.</span>
+                        <span class="nav-label-group">
+                            <span class="nav-label" data-key="nav_how">COMO</span>
+                            <small data-key="nav_how_sub">Estilo & Direção</small>
+                        </span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+                <a href="#sec-budget" class="nav-item" data-target="sec-budget">
+                    <span class="nav-text">
+                        <span class="nav-num">09.</span>
+                        <span class="nav-label-group">
+                            <span class="nav-label" data-key="nav_budget">QUANTO</span>
+                            <small data-key="nav_budget_sub">Orçamento</small>
+                        </span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+                <a href="#sec-additional" class="nav-item" data-target="sec-additional">
+                    <span class="nav-text">
+                        <span class="nav-num">10.</span>
+                        <span class="nav-label" data-key="nav_additional">Notas Adicionais</span>
+                    </span>
+                    <span class="nav-status"></span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Center Form -->
+        <main class="main-content">
+            <form id="briefing-form" class="form-card">
+                
+                <!-- Section 01 -->
+                <section id="sec-context" class="form-section" data-section="context">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">01 •</span> <span data-key="project_context">Contexto do Projeto</span></h2>
+                        <p class="section-desc" data-key="desc_context">Defina o nome, tipo e descrição principal do projeto</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="project_name" class="form-label" data-key="project_name">Nome do Projeto</label>
+                        <input type="text" id="project_name" name="project_name" class="form-input" placeholder="Ex: Campanha de Verão 2026 - Resort Sol & Mar">
+                    </div>
+                    <div class="form-group">
+                        <label for="project_type" class="form-label" data-key="project_type">Tipo de Projeto</label>
+                        <select id="project_type" name="project_type" class="form-select">
+                            <option value="">Selecione...</option>
+                            <option value="Branding / Identidade Visual">Branding / Identidade Visual</option>
+                            <option value="Publicidade Impressa">Publicidade Impressa</option>
+                            <option value="Digital / Social Media">Digital / Social Media</option>
+                            <option value="Embalagem">Embalagem</option>
+                            <option value="Web Design">Web Design</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                            <option value="Poster / Flyer">Poster / Flyer</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="project_description" class="form-label" data-key="project_description">Descrição Detalhada</label>
+                        <textarea id="project_description" name="project_description" class="form-textarea" rows="4" placeholder="Descreva o projeto em detalhes..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Section 02 -->
+                <section id="sec-client" class="form-section" data-section="client">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">02 •</span> <span data-key="client_info">Informações do Cliente</span></h2>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="client_name" class="form-label" data-key="client_name">Nome do Cliente</label>
+                            <input type="text" id="client_name" name="client_name" class="form-input" placeholder="Nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="client_contact" class="form-label" data-key="client_contact">Contato (E-mail/Tel)</label>
+                            <input type="text" id="client_contact" name="client_contact" class="form-input" placeholder="Email ou telefone">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="client_industry" class="form-label" data-key="client_industry">Setor / Indústria</label>
+                        <input type="text" id="client_industry" name="client_industry" class="form-input" placeholder="Ex: Varejo, Tecnologia, Saúde">
+                    </div>
+                </section>
+
+                <!-- Section 03 -->
+                <section id="sec-what" class="form-section" data-section="what">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">03 •</span> <span data-key="what">O QUE</span></h2>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="deliverables" class="form-label" data-key="deliverables">Entregáveis</label>
+                            <textarea id="deliverables" name="deliverables" class="form-textarea" rows="3" placeholder="Arquivos, formatos, quantidades..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="key_messages" class="form-label" data-key="key_messages">Mensagens Chave</label>
+                            <textarea id="key_messages" name="key_messages" class="form-textarea" rows="3" placeholder="O que deve ser comunicado..."></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 04 -->
+                <section id="sec-who" class="form-section" data-section="who">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">04 •</span> <span data-key="who">QUEM</span></h2>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="target_audience" class="form-label" data-key="target_audience">Público-Alvo</label>
+                            <input type="text" id="target_audience" name="target_audience" class="form-input" placeholder="Descrição do público">
+                        </div>
+                        <div class="form-group">
+                            <label for="audience_age" class="form-label" data-key="audience_age">Faixa Etária</label>
+                            <input type="text" id="audience_age" name="audience_age" class="form-input" placeholder="Ex: 18-35 anos">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="audience_characteristics" class="form-label" data-key="audience_characteristics">Características do Público</label>
+                        <textarea id="audience_characteristics" name="audience_characteristics" class="form-textarea" rows="3" placeholder="Gênero, renda, interesses, valores..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Section 05 -->
+                <section id="sec-where" class="form-section" data-section="where">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">05 •</span> <span data-key="where">ONDE</span></h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="distribution_channels" class="form-label" data-key="distribution_channels">Canais de Distribuição</label>
+                        <textarea id="distribution_channels" name="distribution_channels" class="form-textarea" rows="3" placeholder="Onde o projeto será veiculado..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="location" class="form-label" data-key="location">Localização</label>
+                        <input type="text" id="location" name="location" class="form-input" placeholder="Cidade, país, região...">
+                    </div>
+                </section>
+
+                <!-- Section 06 -->
+                <section id="sec-when" class="form-section" data-section="when">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">06 •</span> <span data-key="when">QUANDO</span></h2>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="start_date" class="form-label" data-key="start_date">Data Início</label>
+                            <input type="date" id="start_date" name="start_date" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="end_date" class="form-label" data-key="end_date">Data Término</label>
+                            <input type="date" id="end_date" name="end_date" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="deadlines" class="form-label" data-key="deadlines">Prazos Importantes</label>
+                        <textarea id="deadlines" name="deadlines" class="form-textarea" rows="3" placeholder="Entregas, revisões, aprovações..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Section 07 -->
+                <section id="sec-why" class="form-section" data-section="why">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">07 •</span> <span data-key="why">POR QUE</span></h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="objectives" class="form-label" data-key="objectives">Objetivos Principais</label>
+                        <textarea id="objectives" name="objectives" class="form-textarea" rows="3" placeholder="O que se espera alcançar..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="goals" class="form-label" data-key="goals">Metas Específicas</label>
+                        <textarea id="goals" name="goals" class="form-textarea" rows="2" placeholder="Métricas, KPIs, resultados..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Section 08 -->
+                <section id="sec-how" class="form-section" data-section="how">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">08 •</span> <span data-key="how">COMO</span></h2>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="style" class="form-label" data-key="style">Estilo Visual</label>
+                            <input type="text" id="style" name="style" class="form-input" placeholder="Minimalista, moderno, clássico...">
+                        </div>
+                        <div class="form-group">
+                            <label for="tone" class="form-label" data-key="tone">Tom de Voz</label>
+                            <input type="text" id="tone" name="tone" class="form-input" placeholder="Formal, descontraído, profissional...">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="color_palette" class="form-label" data-key="color_palette">Paleta de Cores</label>
+                        <input type="text" id="color_palette" name="color_palette" class="form-input" placeholder="Cores principais e secundárias">
+                    </div>
+                    <div class="form-group">
+                        <label for="fonts" class="form-label" data-key="fonts">Tipografia</label>
+                        <textarea id="fonts" name="fonts" class="form-textarea" rows="2" placeholder="Fontes principais e secundárias..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Section 09 -->
+                <section id="sec-budget" class="form-section" data-section="budget">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">09 •</span> <span data-key="how_much">QUANTO</span></h2>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="budget_range" class="form-label" data-key="budget_range">Faixa de Orçamento</label>
+                            <input type="text" id="budget_range" name="budget_range" class="form-input" placeholder="Ex: R$ 5.000 - R$ 10.000">
+                        </div>
+                        <div class="form-group">
+                            <label for="budget_currency" class="form-label" data-key="budget_currency">Moeda</label>
+                            <select id="budget_currency" name="budget_currency" class="form-select">
+                                <option value="BRL">BRL (R$)</option>
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="budget_notes" class="form-label" data-key="budget_notes">Observações Financeiras</label>
+                        <textarea id="budget_notes" name="budget_notes" class="form-textarea" rows="2" placeholder="Restrições, expectativas..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Section 10 -->
+                <section id="sec-additional" class="form-section" data-section="additional">
+                    <div class="section-header">
+                        <h2 class="section-title"><span class="sec-num">10 •</span> <span data-key="additional_notes">Notas Adicionais</span></h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="additional_info" class="form-label" data-key="additional_info">Informações Adicionais</label>
+                        <textarea id="additional_info" name="additional_info" class="form-textarea" rows="4" placeholder="Qualquer outra informação relevante..."></textarea>
+                    </div>
+                </section>
+
+            </form>
+        </main>
+
+        <!-- Right Sidebar: Actions & Live A4 Preview -->
+        <aside class="preview-sidebar">
+            <h3 class="preview-heading" data-key="preview_title">Pré-visualização do Documento A4</h3>
+
+            <div class="action-stack">
+                <button type="button" id="btn-generate" class="btn btn-primary" data-key="generate">Gerar PNG</button>
+                <button type="button" id="btn-pdf" class="btn btn-outline" data-key="download_pdf">Baixar PDF</button>
+                <button type="button" id="btn-clear" class="btn btn-outline" data-key="clear">Limpar Formulário</button>
+            </div>
+
+            <div class="live-a4-card">
+                <div class="a4-mini-doc" id="live-preview">
+                    <div class="a4-mini-header">
+                        <strong>Briefing 5W3H</strong>
+                        <span data-key="subtitle">Planejamento Estratégico para Projetos Criativos</span>
+                    </div>
+                    <div id="live-preview-body" class="a4-mini-body"></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal for Full-Size PNG Preview -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title" data-key="modal_title">Preview do PNG (A4)</h3>
+                <button type="button" class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="preview-container"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="btn-download" class="btn btn-primary" data-key="download">Baixar PNG</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Creator Footer -->
+    <footer class="creator-footer">
+        <span data-key="created_by">Desenvolvido por</span>
+        <strong>Luccas Magalhães Bezerra</strong>
+        <span class="footer-sep">•</span>
+        <a href="mailto:luccasmagal@gmail.com">luccasmagal@gmail.com</a>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
