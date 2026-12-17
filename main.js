@@ -957,3 +957,28 @@ window.addEventListener('beforeprint', () => {
         container.innerHTML = buildPrintDocumentHTML();
     }
 });
+
+// ==========================================================================
+// v6.4 — Spotlight Interativo Sutil no Plano de Fundo
+// ==========================================================================
+(function initAmbientSpotlight() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return; // Ignora em touch
+
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.35;
+    let ticking = false;
+
+    window.addEventListener('pointermove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(() => {
+                document.documentElement.style.setProperty('--mouse-x', `${targetX}px`);
+                document.documentElement.style.setProperty('--mouse-y', `${targetY}px`);
+                ticking = false;
+            });
+        }
+    }, { passive: true });
+})();
