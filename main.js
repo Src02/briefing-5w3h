@@ -724,166 +724,356 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================================================
-// v6.2 — Gerador de Briefing Aleatório (preenche tudo, exceto Notas Adicionais)
 // ==========================================================================
-const RANDOM_BRIEFING_PRESETS = {
-    pt: [
-        {
-            project_name: "Rebranding Linha Urbana — Café Torra Sul",
-            project_type: "Branding / Identidade Visual",
-            project_description: "Renovação completa da identidade visual para a linha de cafés especiais em grãos e moído, buscando presença moderna em gôndolas e no e-commerce.",
-            client_name: "Mariana Costa",
-            client_contact: "mariana@torrasul.com.br • (44) 99812-3456",
-            client_industry: "Alimentos & Bebidas",
-            deliverables: "Logo principal e variações, paleta de cores, tipografia, manual de marca (PDF) e 4 rótulos de embalagem.",
-            key_messages: "Café artesanal de origem controlada, torra fresca e sabor equilibrado para o dia a dia.",
-            target_audience: "Consumidores urbanos apaixonados por café especial",
-            audience_age: "25–42 anos",
-            audience_characteristics: "Renda média-alta, valorizam produtos locais, design limpo e praticidade no preparo.",
-            distribution_channels: "Instagram, site próprio, Mercado Livre e cafeterias parceiras.",
-            location: "Sul e Sudeste do Brasil",
-            start_date: "2027-01-12",
-            end_date: "2027-02-26",
-            deadlines: "Apresentação de conceitos: 22/01 • Ajustes: 05/02 • Arquivos finais: 26/02.",
-            objectives: "Reposicionar a marca como referência em café especial acessível e aumentar a percepção de valor.",
-            goals: "+30% de conversão nas páginas de produto e padronização de toda a comunicação visual.",
-            style: "Minimalista, editorial, orgânico e sofisticado",
-            tone: "Acolhedor, direto e confiante",
-            color_palette: "Preto carvão (#18181b), bege areia (#e7e0d2) e verde oliva escuro (#3f4a3c)",
-            fonts: "Playfair Display para títulos e Inter para textos corridos.",
-            budget_range: "R$ 6.500 - R$ 9.000",
-            budget_currency: "BRL",
-            budget_notes: "Pagamento 50% na aprovação do briefing e 50% na entrega final.",
-            quantity_items: "1 manual de marca, 4 rótulos e 6 templates para redes sociais.",
-            revision_rounds: "Até 3 rodadas de revisão incluídas.",
-            quantity_notes: "Arquivos finais em PDF/X-1a (CMYK) para gráfica e PNG/SVG para digital."
-        },
-        {
-            project_name: "Campanha de Lançamento — App FinUp",
-            project_type: "Digital / Social Media",
-            project_description: "Série de peças digitais para o lançamento do novo aplicativo de controle financeiro pessoal focado em autônomos e freelancers.",
-            client_name: "Rafael Oliveira",
-            client_contact: "rafael@finup.app • (11) 98765-4321",
-            client_industry: "Tecnologia / Fintech",
-            deliverables: "Kit de lançamento com carrosséis educativos, banners para loja de apps e criativos de tráfego pago.",
-            key_messages: "Controle seu fluxo de caixa em 2 minutos por dia, sem planilhas complexas.",
-            target_audience: "Profissionais autônomos, freelancers e MEIs",
-            audience_age: "22–38 anos",
-            audience_characteristics: "Conectados, lidam com renda variável e buscam clareza financeira pelo celular.",
-            distribution_channels: "Instagram, LinkedIn, TikTok, Google Play e App Store.",
-            location: "Brasil (nacional)",
-            start_date: "2027-01-18",
-            end_date: "2027-02-14",
-            deadlines: "KV principal: 25/01 • Lote de posts: 04/02 • Entrega total: 14/02.",
-            objectives: "Gerar reconhecimento de marca e impulsionar os primeiros 10 mil downloads.",
-            goals: "CTR acima de 2,5% nos anúncios e taxa de instalação superior a 18%.",
-            style: "Moderno, alto contraste, geométrico e objetivo",
-            tone: "Prático, inteligente e sem jargões bancários",
-            color_palette: "Grafite (#0f172a), branco puro (#ffffff) e verde esmeralda (#10b981)",
-            fonts: "Plus Jakarta Sans e Inter.",
-            budget_range: "R$ 4.000 - R$ 5.800",
-            budget_currency: "BRL",
-            budget_notes: "Verba exclusiva para criação; mídia paga gerenciada internamente.",
-            quantity_items: "12 posts (feed/carrossel), 6 stories e 5 banners estáticos.",
-            revision_rounds: "Até 2 rodadas de revisão por lote.",
-            quantity_notes: "Desdobramentos em 1080×1080, 1080×1350 e 1080×1920."
-        },
-        {
-            project_name: "Landing Page Institucional — Clínica Vértice",
-            project_type: "Web Design",
-            project_description: "Criação do layout responsivo e direção visual para a nova página de agendamento de consultas e apresentação das especialidades da clínica.",
-            client_name: "Dr. Henrique Almeida",
-            client_contact: "contato@clinicavertice.com.br • (41) 99123-7788",
-            client_industry: "Saúde & Bem-estar",
-            deliverables: "Wireframe, design UI desktop e mobile (Figma) e guia de componentes.",
-            key_messages: "Atendimento humanizado, diagnóstico preciso e agendamento rápido online.",
-            target_audience: "Pacientes adultos e famílias buscando atendimento especializado",
-            audience_age: "30–60 anos",
-            audience_characteristics: "Priorizam credibilidade, clareza de informações e facilidade para agendar pelo WhatsApp.",
-            distribution_channels: "Site oficial, Google Ads e link da bio no Instagram.",
-            location: "Curitiba e Região Metropolitana - PR",
-            start_date: "2027-02-01",
-            end_date: "2027-03-05",
-            deadlines: "Wireframe: 08/02 • Layout desktop: 19/02 • Mobile + handoff: 05/03.",
-            objectives: "Transmitir autoridade médica e facilitar o primeiro contato do paciente.",
-            goals: "Aumentar em 40% os agendamentos vindos da busca orgânica.",
-            style: "Limpo, sereno, arquitetônico e confiável",
-            tone: "Respeitoso, claro e acolhedor",
-            color_palette: "Azul petróleo (#164e63), cinza gelo (#f4f4f5) e branco (#ffffff)",
-            fonts: "Montserrat para títulos e Inter para leitura.",
-            budget_range: "R$ 5.500 - R$ 8.000",
-            budget_currency: "BRL",
-            budget_notes: "Inclui apenas design UI/UX; desenvolvimento em etapa posterior.",
-            quantity_items: "1 landing page completa com 7 seções (versões desktop e mobile).",
-            revision_rounds: "Até 3 rodadas de ajustes.",
-            quantity_notes: "Handoff organizado com assets em SVG e WebP otimizados."
-        }
-    ],
-    en: [
-        {
-            project_name: "Urban Line Rebranding — South Roast Coffee",
-            project_type: "Branding / Visual Identity",
-            project_description: "Full visual identity refresh for a specialty whole-bean and ground coffee line targeting modern retail shelves and e-commerce.",
-            client_name: "Claire Bennett",
-            client_contact: "claire@southroast.co • +1 (415) 555-0194",
-            client_industry: "Food & Beverage",
-            deliverables: "Primary logo and variants, color palette, typography, brand guidelines (PDF), and 4 packaging labels.",
-            key_messages: "Small-batch single-origin coffee roasted fresh for everyday balance.",
-            target_audience: "Urban specialty coffee enthusiasts",
-            audience_age: "25–42",
-            audience_characteristics: "Mid-to-high income, value local craft, clean design, and convenient brewing.",
-            distribution_channels: "Instagram, DTC website, Amazon, and partner cafés.",
-            location: "United States (West Coast)",
-            start_date: "2027-01-12",
-            end_date: "2027-02-26",
-            deadlines: "Concept deck: Jan 22 • Revisions: Feb 05 • Final files: Feb 26.",
-            objectives: "Reposition the brand as an accessible specialty coffee leader.",
-            goals: "+30% product page conversion and unified visual consistency.",
-            style: "Minimalist, editorial, organic, and refined",
-            tone: "Warm, straightforward, and confident",
-            color_palette: "Charcoal (#18181b), warm sand (#e7e0d2), and deep olive (#3f4a3c)",
-            fonts: "Playfair Display for headlines and Inter for body copy.",
-            budget_range: "$3,500 - $5,000",
-            budget_currency: "USD",
-            budget_notes: "50% upfront on approval, 50% on final delivery.",
-            quantity_items: "1 brand book, 4 packaging labels, and 6 social templates.",
-            revision_rounds: "Up to 3 revision rounds included.",
-            quantity_notes: "Print-ready CMYK PDFs plus PNG/SVG digital exports."
-        }
-    ]
+// v6.5 — Motor Combinatório Procedural + Hook Pronto para IA Externa
+// ==========================================================================
+const PROCEDURAL_BANK = {
+    pt: {
+        projectPrefixes: [
+            "Rebranding Completo", "Campanha de Lançamento", "Redesign de Interface",
+            "Identidade Visual", "Linha de Embalagens", "Landing Page de Conversão",
+            "Kit de Mídia Social", "Direção de Arte Sazonal", "Manual de Marca",
+            "Sistema Visual e UI"
+        ],
+        sectors: [
+            {
+                sector: "Alimentos & Bebidas",
+                brands: ["Torra Sul", "Forno Nobre", "Grão & Folha", "Cervejaria Aurora", "Mel da Serra"],
+                projectTypes: ["Branding / Identidade Visual", "Embalagem", "Digital / Social Media"],
+                audience: "Consumidores urbanos interessados em produtos artesanais",
+                characteristics: "Valorizam origem, ingredientes selecionados, embalagens limpas e compra prática pelo celular.",
+                deliverables: "Logo principal e variações, paleta de cores, rótulos de embalagem e guia de aplicação.",
+                messages: "Qualidade artesanal de origem controlada, frescor e presença marcante no dia a dia.",
+                channels: "Instagram, e-commerce próprio, Mercado Livre e pontos de venda parceiros."
+            },
+            {
+                sector: "Tecnologia / Fintech",
+                brands: ["FinUp", "NuvemPay", "Kora Labs", "PulseData", "SaldoClaro"],
+                projectTypes: ["UI/UX Design", "Web Design", "Digital / Social Media"],
+                audience: "Profissionais autônomos, freelancers e PMEs digitais",
+                characteristics: "Conectados, buscam produtividade, clareza financeira e interfaces diretas sem fricção.",
+                deliverables: "Fluxo de telas no Figma, sistema de componentes, banners de app store e criativos de aquisição.",
+                messages: "Simplicidade, controle total em poucos cliques e segurança sem burocracia.",
+                channels: "Google Play, App Store, LinkedIn, Instagram e campanhas de tráfego pago."
+            },
+            {
+                sector: "Saúde & Bem-estar",
+                brands: ["Clínica Vértice", "Studio Equilíbrio", "Instituto Plena", "Sora Odonto", "Vida em Movimento"],
+                projectTypes: ["Web Design", "Branding / Identidade Visual", "Publicidade Impressa"],
+                audience: "Adultos e famílias em busca de atendimento especializado",
+                characteristics: "Priorizam credibilidade, acolhimento, clareza nas informações e agendamento rápido.",
+                deliverables: "Landing page responsiva (desktop/mobile), papelaria institucional e templates educativos.",
+                messages: "Atendimento humanizado, diagnóstico preciso e cuidado contínuo em todas as etapas.",
+                channels: "Site oficial, Google Ads, WhatsApp Business e perfil no Instagram."
+            },
+            {
+                sector: "Arquitetura & Interiores",
+                brands: ["Atelier Linha", "Casa Concreto", "Forma Sul", "Norte Arquitetura", "Estúdio Terra"],
+                projectTypes: ["Branding / Identidade Visual", "Web Design", "Poster / Flyer"],
+                audience: "Clientes residenciais e comerciais de médio e alto padrão",
+                characteristics: "Apreciam estética atemporal, materiais naturais, fotografia autoral e atenção ao detalhe.",
+                deliverables: "Identidade visual minimalista, portfólio digital, apresentação comercial em PDF e cartões de visita.",
+                messages: "Espaços funcionais que traduzem identidade, luz natural e sofisticação silenciosa.",
+                channels: "Instagram, Pinterest, site portfólio e apresentações presenciais."
+            },
+            {
+                sector: "Moda Sustentável",
+                brands: ["Trama Livre", "Algodão Cru", "Vento Norte", "Corpo & Fibra", "Atelier Briz"],
+                projectTypes: ["Branding / Identidade Visual", "Digital / Social Media", "Embalagem"],
+                audience: "Público jovem-adulto adepto do consumo consciente",
+                characteristics: "Buscam durabilidade, design versátil, transparência na produção e estilo minimalista.",
+                deliverables: "Tag e embalagem ecológica, lookbook digital, carrosséis de coleção e banners para loja virtual.",
+                messages: "Peças atemporais feitas para durar, com baixo impacto e máxima elegância.",
+                channels: "Instagram, TikTok, e-commerce próprio e feiras autorais."
+            }
+        ],
+        firstNames: ["Mariana", "Rafael", "Camila", "Henrique", "Beatriz", "Lucas", "Fernanda", "Gabriel", "Juliana", "Eduardo"],
+        lastNames: ["Costa", "Oliveira", "Almeida", "Nogueira", "Ribeiro", "Mendes", "Freitas", "Cardoso", "Barbosa", "Teixeira"],
+        locations: [
+            "Maringá e Região - PR", "Curitiba - PR", "São Paulo - SP",
+            "João Pessoa - PB", "Sul e Sudeste do Brasil", "Brasil (nacional)",
+            "Florianópolis - SC", "Belo Horizonte - MG"
+        ],
+        ages: ["18–32 anos", "22–38 anos", "25–42 anos", "28–48 anos", "30–60 anos"],
+        styles: [
+            "Minimalista, editorial, alto contraste e tipográfico",
+            "Moderno, geométrico, limpo e objetivo",
+            "Orgânico, sofisticado, leve e atemporal",
+            "Arquitetônico, sóbrio, estruturado e confiável",
+            "Contemporâneo, modular e com foco em legibilidade"
+        ],
+        tones: [
+            "Direto, confiante e profissional",
+            "Acolhedor, claro e humano",
+            "Sofisticado, sereno e objetivo",
+            "Prático, inteligente e sem jargões"
+        ],
+        palettes: [
+            "Preto carvão (#18181b), branco puro (#ffffff) e cinza pedra (#71717a)",
+            "Azul petróleo (#164e63), gelo (#f4f4f5) e grafite (#0f172a)",
+            "Verde oliva escuro (#3f4a3c), bege areia (#e7e0d2) e off-white (#fafaf9)",
+            "Grafite (#0f172a), branco (#ffffff) e verde esmeralda (#10b981)",
+            "Terracota suave (#9a4a3a), creme (#f5f0e8) e preto (#111111)"
+        ],
+        fonts: [
+            "Playfair Display para títulos e Inter para textos corridos.",
+            "Plus Jakarta Sans para títulos e Inter para leitura.",
+            "Montserrat para destaques e Inter para corpo de texto.",
+            "DM Serif Display para manchetes e Inter para interface.",
+            "Inter em diferentes pesos para máxima sobriedade e precisão."
+        ],
+        budgets: [
+            { range: "R$ 2.800 - R$ 4.200", notes: "Pagamento em 2 parcelas: 50% na aprovação e 50% na entrega final." },
+            { range: "R$ 4.500 - R$ 6.800", notes: "Verba exclusiva para criação; produção gráfica ou mídia paga à parte." },
+            { range: "R$ 6.500 - R$ 9.500", notes: "Possibilidade de aditivo caso haja expansão de escopo ou novos formatos." },
+            { range: "R$ 8.000 - R$ 12.000", notes: "Inclui direção de arte, entregas editáveis e suporte no handoff." }
+        ],
+        objectives: [
+            "Aumentar a percepção de valor da marca e profissionalizar toda a comunicação visual.",
+            "Gerar reconhecimento rápido e elevar a taxa de conversão nos canais digitais.",
+            "Unificar a identidade entre ponto de venda, redes sociais e site oficial.",
+            "Posicionar a empresa como referência contemporânea e confiável no seu segmento."
+        ],
+        goals: [
+            "+25% de conversão nas páginas de produto e maior consistência visual.",
+            "Reduzir em 30% o tempo de aprovação de novas peças com um sistema modular.",
+            "Elevar o engajamento orgânico em 40% nos primeiros 90 dias após o lançamento.",
+            "Padronizar 100% dos materiais comerciais e digitais até o fim do trimestre."
+        ],
+        quantities: [
+            "1 kit principal + 6 templates editáveis + 4 peças de apoio.",
+            "10 posts (feed/carrossel), 5 stories e 3 banners estáticos.",
+            "1 landing page com 7 seções (desktop e mobile) + guia de estilo.",
+            "1 manual de marca (PDF), 3 aplicações principais e papelaria básica."
+        ],
+        revisions: [
+            "Até 2 rodadas de revisão incluídas.",
+            "Até 3 rodadas de ajustes consolidados por etapa.",
+            "Até 3 rodadas de revisão; alterações extras orçadas à parte."
+        ],
+        quantityNotes: [
+            "Arquivos finais em PDF/X-1a (CMYK) para gráfica e PNG/SVG para digital.",
+            "Desdobramentos em 1080×1080, 1080×1350 e 1080×1920.",
+            "Handoff organizado com assets em SVG, PNG em alta e WebP otimizado."
+        ]
+    },
+    en: {
+        projectPrefixes: [
+            "Full Rebranding", "Launch Campaign", "Interface Redesign",
+            "Visual Identity", "Packaging Line", "Conversion Landing Page",
+            "Social Media Kit", "Brand Guidelines"
+        ],
+        sectors: [
+            {
+                sector: "Food & Beverage",
+                brands: ["South Roast", "Grain & Leaf", "Aurora Bakery", "Peak Honey"],
+                projectTypes: ["Branding / Visual Identity", "Packaging", "Digital / Social Media"],
+                audience: "Urban specialty food and coffee lovers",
+                characteristics: "Value local origin, clean packaging, and everyday convenience.",
+                deliverables: "Primary logo, variants, color palette, packaging labels, and brand guide.",
+                messages: "Small-batch craft quality designed for everyday balance.",
+                channels: "Instagram, DTC website, Amazon, and partner stores."
+            },
+            {
+                sector: "Technology / Fintech",
+                brands: ["FinUp", "CloudPay", "Kora Labs", "PulseData"],
+                projectTypes: ["UI/UX Design", "Web Design", "Digital / Social Media"],
+                audience: "Freelancers, solo founders, and digital SMBs",
+                characteristics: "Connected, efficiency-driven, seeking clear and frictionless tools.",
+                deliverables: "Figma UI screens, component library, app store banners, and ad creatives.",
+                messages: "Total clarity and control in just a few clicks.",
+                channels: "Google Play, App Store, LinkedIn, and paid social."
+            }
+        ],
+        firstNames: ["Claire", "Lucas", "Emma", "Daniel", "Sofia", "Noah"],
+        lastNames: ["Bennett", "Carter", "Hayes", "Brooks", "Reed", "Foster"],
+        locations: ["United States (West Coast)", "United Kingdom", "Canada", "Global (remote)"],
+        ages: ["22–38", "25–42", "28–48", "30–55"],
+        styles: ["Minimalist, editorial, high-contrast", "Modern, geometric, clean", "Organic, refined, timeless"],
+        tones: ["Direct, confident, professional", "Warm, clear, human", "Practical, sharp, jargon-free"],
+        palettes: [
+            "Charcoal (#18181b), pure white (#ffffff), stone gray (#71717a)",
+            "Deep teal (#164e63), ice (#f4f4f5), slate (#0f172a)",
+            "Deep olive (#3f4a3c), warm sand (#e7e0d2), off-white (#fafaf9)"
+        ],
+        fonts: [
+            "Playfair Display for headlines and Inter for body copy.",
+            "Plus Jakarta Sans and Inter.",
+            "Montserrat for headings and Inter for UI text."
+        ],
+        budgets: [
+            { range: "$2,500 - $4,000", notes: "50% upfront on approval, 50% on final delivery." },
+            { range: "$4,500 - $7,500", notes: "Design scope only; paid media managed separately." }
+        ],
+        objectives: [
+            "Elevate brand perception and unify all visual touchpoints.",
+            "Drive awareness and improve conversion rates across digital channels."
+        ],
+        goals: [
+            "+25% product page conversion and unified brand consistency.",
+            "30% faster asset turnaround using a modular design system."
+        ],
+        quantities: [
+            "1 core kit + 6 editable templates + 4 support assets.",
+            "10 social posts, 5 stories, and 3 static banners."
+        ],
+        revisions: ["Up to 2 revision rounds included.", "Up to 3 consolidated revision rounds."],
+        quantityNotes: ["Print-ready CMYK PDFs plus PNG/SVG digital exports.", "Sizes: 1080×1080, 1080×1350, and 1080×1920."]
+    }
 };
 
-function fillRandomBriefing() {
-    if (!form) return;
-    const pool = RANDOM_BRIEFING_PRESETS[currentLang] || RANDOM_BRIEFING_PRESETS.pt;
-    const preset = pool[Math.floor(Math.random() * pool.length)];
+function _pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
 
-    Object.entries(preset).forEach(([key, value]) => {
+function _pad2(n) {
+    return String(n).padStart(2, '0');
+}
+
+function _formatDateISO(d) {
+    return `${d.getFullYear()}-${_pad2(d.getMonth() + 1)}-${_pad2(d.getDate())}`;
+}
+
+function _formatDateShort(d, lang) {
+    return lang === 'pt'
+        ? `${_pad2(d.getDate())}/${_pad2(d.getMonth() + 1)}`
+        : d.toLocaleDateString('en-US', { month: 'short', day: '2-digit' });
+}
+
+function generateProceduralBriefing(lang) {
+    const bank = PROCEDURAL_BANK[lang] || PROCEDURAL_BANK.pt;
+    const sec = _pick(bank.sectors);
+    const brand = _pick(sec.brands);
+    const prefix = _pick(bank.projectPrefixes);
+    const first = _pick(bank.firstNames);
+    const last = _pick(bank.lastNames);
+    const budget = _pick(bank.budgets);
+
+    const slug = `${first}.${last}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const domain = brand.toLowerCase().replace(/[^a-z0-9]/g, '') + (lang === 'pt' ? '.com.br' : '.co');
+
+    // Datas dinâmicas coerentes a partir de hoje
+    const startOffset = 5 + Math.floor(Math.random() * 20);
+    const durationDays = 21 + Math.floor(Math.random() * 35);
+    const start = new Date();
+    start.setDate(start.getDate() + startOffset);
+    const mid = new Date(start);
+    mid.setDate(start.getDate() + Math.round(durationDays * 0.45));
+    const end = new Date(start);
+    end.setDate(start.getDate() + durationDays);
+
+    const description = lang === 'pt'
+        ? `Desenvolvimento de ${prefix.toLowerCase()} para a marca ${brand} (${sec.sector}), com foco em clareza visual, consistência estratégica e aplicação profissional nos canais digitais e impressos.`
+        : `Development of a ${prefix.toLowerCase()} for ${brand} (${sec.sector}), focused on visual clarity, strategic consistency, and polished digital/print execution.`;
+
+    const deadlines = lang === 'pt'
+        ? `Conceito inicial: ${_formatDateShort(mid, 'pt')} • Revisões e fechamento: ${_formatDateShort(end, 'pt')}.`
+        : `Initial concept: ${_formatDateShort(mid, 'en')} • Final delivery: ${_formatDateShort(end, 'en')}.`;
+
+    const phone = lang === 'pt'
+        ? `(44) 9${Math.floor(8100 + Math.random() * 1800)}-${Math.floor(1000 + Math.random() * 8999)}`
+        : `+1 (415) 555-0${Math.floor(100 + Math.random() * 899)}`;
+
+    return {
+        project_name: `${prefix} — ${brand}`,
+        project_type: _pick(sec.projectTypes),
+        project_description: description,
+        client_name: `${first} ${last}`,
+        client_contact: `${slug}@${domain} • ${phone}`,
+        client_industry: sec.sector,
+        deliverables: sec.deliverables,
+        key_messages: sec.messages,
+        target_audience: sec.audience,
+        audience_age: _pick(bank.ages),
+        audience_characteristics: sec.characteristics,
+        distribution_channels: sec.channels,
+        location: _pick(bank.locations),
+        start_date: _formatDateISO(start),
+        end_date: _formatDateISO(end),
+        deadlines: deadlines,
+        objectives: _pick(bank.objectives),
+        goals: _pick(bank.goals),
+        style: _pick(bank.styles),
+        tone: _pick(bank.tones),
+        color_palette: _pick(bank.palettes),
+        fonts: _pick(bank.fonts),
+        budget_range: budget.range,
+        budget_currency: lang === 'pt' ? 'BRL' : 'USD',
+        budget_notes: budget.notes,
+        quantity_items: _pick(bank.quantities),
+        revision_rounds: _pick(bank.revisions),
+        quantity_notes: _pick(bank.quantityNotes)
+    };
+}
+
+/**
+ * HOOK PRONTO PARA IA EXTERNA (Opção 2)
+ * Para ativar futuramente: defina AI_BRIEFING_CONFIG.endpoint (ex: Cloudflare Worker / API própria)
+ * e AI_BRIEFING_CONFIG.enabled = true. O endpoint deve retornar um JSON com as mesmas chaves do formulário
+ * (sem preencher 'additional_info').
+ */
+const AI_BRIEFING_CONFIG = {
+    enabled: false,
+    endpoint: '', // ex: 'https://seu-backend.com/api/generate-briefing'
+    model: 'gemini-2.5-flash'
+};
+
+async function generateBriefingWithAI(lang) {
+    if (!AI_BRIEFING_CONFIG.enabled || !AI_BRIEFING_CONFIG.endpoint) {
+        return null;
+    }
+    const res = await fetch(AI_BRIEFING_CONFIG.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            lang,
+            model: AI_BRIEFING_CONFIG.model,
+            exclude: ['additional_info']
+        })
+    });
+    if (!res.ok) throw new Error(`AI endpoint error: ${res.status}`);
+    return await res.json();
+}
+
+function applyBriefingData(data) {
+    if (!form || !data) return;
+    Object.entries(data).forEach(([key, value]) => {
         if (key === 'additional_info') return; // Nunca preenche Notas Adicionais
         const field = form.elements.namedItem(key);
-        if (field) {
+        if (field && value !== undefined && value !== null) {
             field.value = value;
         }
     });
-
-    // Garante que Notas Adicionais permaneça limpa/inalterada
     const notesField = form.elements.namedItem('additional_info');
     if (notesField) notesField.value = '';
-
     updateLivePreviewAndStatus();
-    if (typeof showToast === 'function') {
-        showToast(currentLang === 'pt'
-            ? 'Briefing aleatório preenchido (Notas mantidas vazias).'
-            : 'Random briefing filled (Notes left blank).');
-    }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const randomBtn = document.getElementById('btn-random');
-    if (randomBtn) {
-        randomBtn.addEventListener('click', fillRandomBriefing);
+async function fillRandomBriefing() {
+    if (!form) return;
+    let briefingData = null;
+
+    // Tenta IA externa se estiver habilitada; caso contrário, usa o Motor Procedural local
+    if (AI_BRIEFING_CONFIG.enabled && AI_BRIEFING_CONFIG.endpoint) {
+        try {
+            briefingData = await generateBriefingWithAI(currentLang);
+        } catch (err) {
+            console.warn('Falha na IA externa, usando motor procedural local:', err);
+        }
     }
-});
+
+    if (!briefingData) {
+        briefingData = generateProceduralBriefing(currentLang);
+    }
+
+    applyBriefingData(briefingData);
+
+    if (typeof showToast === 'function') {
+        showToast(currentLang === 'pt'
+            ? 'Novo briefing original gerado (Notas mantidas vazias).'
+            : 'New original briefing generated (Notes left blank).');
+    }
+}
 
 // ==========================================================================
 // v6.3 — Gerador de Documento PDF Universal (Interface Editorial Limpa)
@@ -982,3 +1172,8 @@ window.addEventListener('beforeprint', () => {
         }
     }, { passive: true });
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+    const randomBtn = document.getElementById('btn-random');
+    if (randomBtn) randomBtn.addEventListener('click', fillRandomBriefing);
+});
